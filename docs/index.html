@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão C# 1º Trimestre — Manual passo a passo com projeto de console</title>
+<meta name="description" content="Manual interativo e gratuito de revisão de C#: herança, interface, polimorfismo, records, arquivos e JSON, com um projeto de console explicado passo a passo.">
+<meta name="keywords" content="C#, CSharp, .NET, revisão C#, herança, interface, polimorfismo, record, Dictionary, JSON, StreamWriter, StreamReader, projeto console, tutorial C#, iniciantes">
+<meta name="author" content="Tiago">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://turms-infnet.github.io/csharp-livecode-tri1-revisao/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Revisão C# — 1º Trimestre">
+<meta property="og:title" content="Revisão C# 1º Trimestre — Manual passo a passo com projeto de console">
+<meta property="og:description" content="Manual interativo e gratuito de revisão de C#: herança, interface, polimorfismo, records, arquivos e JSON, com um projeto de console explicado passo a passo.">
+<meta property="og:url" content="https://turms-infnet.github.io/csharp-livecode-tri1-revisao/">
+<meta property="og:image" content="https://turms-infnet.github.io/csharp-livecode-tri1-revisao/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Capa: Revisão 1º Trimestre C#">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revisão C# 1º Trimestre — Manual passo a passo com projeto de console">
+<meta name="twitter:description" content="Manual interativo e gratuito de revisão de C#: herança, interface, polimorfismo, records, arquivos e JSON, com um projeto de console explicado passo a passo.">
+<meta name="twitter:image" content="https://turms-infnet.github.io/csharp-livecode-tri1-revisao/capa.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Revisão C# 1º Trimestre — Manual passo a passo com projeto de console","description":"Manual interativo e gratuito de revisão de C#: herança, interface, polimorfismo, records, arquivos e JSON, com um projeto de console explicado passo a passo.","url":"https://turms-infnet.github.io/csharp-livecode-tri1-revisao/","image":"https://turms-infnet.github.io/csharp-livecode-tri1-revisao/capa.jpg","inLanguage":"pt-BR","learningResourceType":"Tutorial","educationalLevel":"Iniciante","teaches":"C#, orientação a objetos, records, arquivos, JSON","isAccessibleForFree":true,"license":"https://github.com/turms-infnet/csharp-livecode-tri1-revisao/blob/main/LICENSE"}
+</script>
+<style>
+:root{
+  --bg:#fff8ec; --ink:#1f2540; --muted:#5b6385; --card:#ffffff;
+  --code:#14192e; --code2:#1d2440; --line:#e7dcc6;
+  --c1:#ff7a1a; --c2:#0ea5a4; --c3:#8b5cf6; --c4:#ec4899;
+  --c5:#2563eb; --c6:#16a34a; --c7:#eab308; --c8:#ef4444;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+
+/* ---------- barra de navegação (só na tela) ---------- */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;padding:8px 22px;flex-wrap:wrap}
+nav.top a{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:99px;background:#fff;border:1.5px solid var(--line)}
+nav.top a:hover{background:var(--c7);border-color:var(--c7)}
+#prog{height:5px;background:linear-gradient(90deg,var(--c2),var(--c1));width:0%;transition:width .3s}
+nav.top .pct{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
+
+/* ---------- capa ---------- */
+header.capa{background:linear-gradient(135deg,#2a1b6e 0%,#5b2bd6 45%,#ff7a1a 100%);color:#fff;padding:70px 0 60px;position:relative;overflow:hidden}
+header.capa:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 90px,transparent 91px),
+  radial-gradient(circle at 10% 90%,rgba(255,255,255,.12) 0 130px,transparent 131px)}
+header.capa .wrap{position:relative}
+header.capa .capa-grid{display:grid;grid-template-columns:6fr 4fr;gap:36px;align-items:center}
+header.capa .capa-img{display:block;width:100%;height:auto;border-radius:18px;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.25)}
+@media(max-width:820px){header.capa .capa-grid{grid-template-columns:1fr}header.capa .capa-img{order:-1;max-width:420px}}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);padding:3px 14px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.5px}
+header.capa h1{font-size:42px;line-height:1.08;margin:16px 0 10px;font-weight:900}
+header.capa h1 span{color:#ffe27a}
+header.capa .repo-link a,header.capa .repo-link a:visited,header.capa .repo-link a:hover{color:#fff;font-weight:700}
+header.capa p{font-size:20px;max-width:680px;margin:0 0 18px;opacity:.95}
+.passos{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0}
+.passos li{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.passos li b{background:#ffe27a;color:#2a1b6e;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+td code{white-space:nowrap}
+p.onde{background:#f3ebff;border-left:5px solid #7c4dff;border-radius:8px;padding:8px 14px;margin:8px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips b{background:#fff;color:var(--ink);padding:5px 14px;border-radius:12px;font-size:14px}
+
+/* ---------- capítulos ---------- */
+section.cap{padding:46px 0 10px}
+.cap-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.cap-num{flex:none;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--c1);box-shadow:4px 4px 0 var(--ink)}
+.cap h2{margin:0;font-size:34px;line-height:1.1;font-weight:900}
+.cap h3{font-size:23px;margin:34px 0 8px;font-weight:800}
+.cap h3:before{content:"▍";color:var(--c1);margin-right:6px}
+.lead{font-size:19px;color:var(--muted);margin:4px 0 18px}
+p{margin:.55em 0}
+code.i{font-family:var(--mono);font-size:.9em;background:#f1e7d0;padding:1px 6px;border-radius:6px;color:#8a2b00}
+.step-pill{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:99px;margin-bottom:4px}
+
+/* ---------- caixas Head First ---------- */
+.box{border-radius:16px;padding:14px 18px 14px 64px;margin:18px 0;position:relative;border:2.5px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.box:before{position:absolute;left:16px;top:10px;font-size:32px}
+.box b.t{display:block;font-size:14px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
+.box.py{background:#e7f6ff}.box.py:before{content:"🐍"}
+.box.warn{background:#ffeceb}.box.warn:before{content:"⚠️"}
+.box.think{background:#f3ebff}.box.think:before{content:"🧠"}
+.box.tip{background:#fff6cc}.box.tip:before{content:"💡"}
+.box.ok{background:#e6f9ec}.box.ok:before{content:"✅"}
+.box p:first-of-type{margin-top:0}
+
+/* ---------- código anotado ---------- */
+figure.anat{margin:20px 0}
+.codewin{background:var(--code);border-radius:14px;overflow:hidden;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.codewin .bar{background:var(--code2);color:#a9b4e6;font-family:var(--mono);font-size:13px;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.codewin .bar i{width:11px;height:11px;border-radius:50%;display:inline-block;background:#ff5f56}
+.codewin .bar i:nth-child(2){background:#ffbd2e}.codewin .bar i:nth-child(3){background:#27c93f;margin-right:8px}
+pre.code{margin:0;padding:24px 18px 16px;color:#e6ebff;font-family:var(--mono);font-size:15px;line-height:2.3;overflow-x:auto;tab-size:4;font-variant-ligatures:none}
+figure.full pre.code{font-size:14px;line-height:1.6;padding:18px}
+pre.term,code,td code,th code{font-variant-ligatures:none}
+.t-kw{color:#ff9d5c;font-weight:600}.t-ty{color:#5eead4}.t-fn{color:#ffe27a}
+.t-st{color:#a3e635}.t-nu{color:#f0abfc}.t-cm{color:#7f8bb8;font-style:italic}
+
+/* marcadores numerados */
+.mk{border-bottom:3px solid;padding:1px 2px 0;border-radius:3px;position:relative;cursor:help;transition:background .15s}
+.mk:after{content:attr(data-k);position:absolute;top:-1.05em;left:-.1em;min-width:1.35em;height:1.35em;font:800 11px/1.35em var(--sans);text-align:center;border-radius:99px;color:#fff;padding:0 3px}
+.c1{--cc:var(--c1)}.c2{--cc:var(--c2)}.c3{--cc:var(--c3)}.c4{--cc:var(--c4)}
+.c5{--cc:var(--c5)}.c6{--cc:var(--c6)}.c7{--cc:var(--c7)}.c8{--cc:var(--c8)}
+.mk{border-color:var(--cc)}.mk:after{background:var(--cc)}
+.mk.on{background:color-mix(in srgb,var(--cc) 38%,transparent)}
+.mk.on:after{transform:scale(1.25)}
+
+ol.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol.legend li{background:#fff;border:2px solid var(--line);border-left:8px solid var(--cc);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.45;cursor:pointer;transition:transform .12s,box-shadow .12s}
+ol.legend li.on{transform:translateY(-2px);box-shadow:3px 3px 0 var(--cc);border-color:var(--cc)}
+ol.legend li .n{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--cc);color:#fff;font-weight:800;font-size:13px;margin-right:7px;vertical-align:1px}
+ol.legend li b{font-family:var(--mono);font-size:.92em;color:#8a2b00;font-variant-ligatures:none}
+ol.legend.one{grid-template-columns:1fr}
+.hint{font-size:13px;color:var(--muted);margin:6px 2px 0}
+
+/* ---------- tabelas ---------- */
+table{border-collapse:separate;border-spacing:0;width:100%;margin:16px 0;background:#fff;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-size:14px;letter-spacing:.4px}
+td{padding:9px 12px;border-top:1.5px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+td code,th code{font-family:var(--mono);font-size:.9em}
+td code{background:#f1e7d0;padding:1px 5px;border-radius:5px;color:#8a2b00}
+.col-py{background:#e7f6ff!important}.col-cs{background:#fff0e0!important}
+
+/* ---------- terminal e fluxos ---------- */
+pre.term{background:#0b1220;color:#9dffb0;font-family:var(--mono);font-size:14.5px;line-height:1.5;padding:14px 18px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow-x:auto;margin:16px 0}
+pre.term .u{color:#ffe27a}
+pre.term.w{color:#e6ebff}
+pre.term.r{color:#ffb3b3}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
+.flow .st{flex:1;min-width:140px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14.5px;position:relative;margin:8px 18px 8px 0;box-shadow:4px 4px 0 var(--ink)}
+.flow .st:not(:last-child):after{content:"➜";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:900}
+.flow .st b{display:block;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.flow .st.a{background:#ffe9d6}.flow .st.b{background:#dcf7f6}.flow .st.c{background:#ece4ff}.flow .st.d{background:#ffe0ef}
+.flow code{font-family:var(--mono);font-size:.88em}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink)}
+.card h4{margin:0 0 4px;font-size:18px}
+.card.o{background:#ffe9d6}.card.t{background:#dcf7f6}.card.p{background:#ece4ff}.card.k{background:#ffe0ef}
+
+.mem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;font-family:var(--mono);font-size:15px}
+.mem .bx{border:2.5px solid var(--ink);border-radius:10px;padding:6px 14px;background:#fff;text-align:center;min-width:90px}
+.mem .bx small{display:block;font:600 11px var(--sans);color:var(--muted)}
+.mem .arrow{font-size:20px}
+.chars{display:flex;gap:4px;margin:10px 0;font-family:var(--mono);flex-wrap:wrap}
+.chars span{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:7px;padding:2px 8px;background:#fff;font-weight:700}
+.chars span small{font:700 11px var(--sans);color:var(--muted)}
+.chars .g1{background:#ffe9d6}.chars .g2{background:#dcf7f6}.chars .g3{background:#ece4ff}.chars .g4{background:#ffe0ef}
+
+/* ---------- quiz / checklist / laboratório ---------- */
+.quiz{background:#fff;border:2.5px dashed var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0}
+.quiz .q{font-weight:800;margin:0 0 8px}
+.quiz .q:before{content:"❓ ";}
+.quiz button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;padding:8px 12px;margin:6px 0;border-radius:10px;border:2px solid var(--line);background:#fffaf0;cursor:pointer}
+.quiz button:hover{border-color:var(--c5)}
+.quiz button.ok{background:#d7f7e0;border-color:var(--c6)}
+.quiz button.no{background:#ffdcdc;border-color:var(--c8)}
+.quiz .exp{display:none;margin:8px 0 0;padding:8px 12px;background:#fff6cc;border-radius:10px;font-size:15px}
+.quiz.done .exp{display:block}
+details.lab{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 18px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+details.lab summary{cursor:pointer;font-weight:800;font-size:18px;padding:8px 0}
+.chk{display:flex;align-items:center;gap:10px;background:#e6f9ec;border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;margin:22px 0;font-weight:700;cursor:pointer;user-select:none}
+.chk input{width:22px;height:22px;accent-color:var(--c6)}
+.chk.done{background:#baf0c9}
+
+footer{margin-top:60px;background:var(--ink);color:#d6dcff;padding:30px 0;font-size:15px}
+footer b{color:#ffe27a}
+footer a,footer a:visited,footer a:hover{color:#fff;font-weight:700}
+
+.errbox{background:#1a0f14;color:#ffb3b3;font-family:var(--mono);font-size:14px;padding:10px 14px;border-radius:10px;border:2px solid var(--c8);margin:10px 0;overflow-x:auto}
+
+/* ---------- impressão / PDF ---------- */
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  html{font-size:13.2px}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.top,.hint,.chk{display:none!important}
+  section.cap{break-before:page;padding-top:0}
+  header.capa{padding:40px 0 34px;break-after:page}
+  .box,table,.card,figure.anat,.flow,.quiz,details.lab,pre.term,tr{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  .quiz .exp{display:block}
+  .quiz .exp:before{content:"Resposta: ";font-weight:800}
+  .quiz button{cursor:default}
+  pre.code{font-size:12.4px;line-height:2.15;overflow:visible;white-space:pre-wrap}
+  figure.full pre.code{line-height:1.5;font-size:12px}
+  figure.anat.full{break-inside:auto}
+  .mk:after{font-size:10px}
+  footer{break-before:avoid}
+}
+@media (max-width:760px){
+  ol.legend,.two{grid-template-columns:1fr}
+  header.capa h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#c0">Início</a><a href="#c1">Python → C#</a><a href="#c2">Métodos</a><a href="#c3">static</a><a href="#c4">readonly</a>
+    <a href="#c5">Herança &amp; interface</a><a href="#c6">Arquivos &amp; JSON</a><a href="#c7">Passo a passo</a><a href="#c8">Testar</a><a href="#c9">Erros &amp; glossário</a>
+    <span class="pct" id="pct">0% concluído</span>
+  </div>
+  <div id="prog"></div>
+</nav>
+
+<header class="capa">
+  <div class="wrap capa-grid">
+   <div class="capa-texto">
+    <span class="tag">DESENVOLVIMENTO BACK-END COM C# · REVISÃO DO TRIMESTRE 1</span>
+    <h1>Sistema de Clientes<br>em <span>C#</span> — passo a passo</h1>
+    <p>Cadastre clientes, busque por CPF, envie mensagens e guarde tudo em arquivo. Um programa de console construído em 8 passos, explicando cada palavrinha.</p>
+    <p class="repo-link" style="font-size:16px;margin:0 0 16px">📦 Repositório no GitHub: <a href="https://github.com/turms-infnet/csharp-livecode-tri1-revisao" target="_blank" rel="noopener">github.com/turms-infnet/csharp-livecode-tri1-revisao</a></p>
+    <ol class="passos">
+      <li><b>0</b>Criar o projeto</li>
+      <li><b>1</b>Interface</li>
+      <li><b>2</b>CpfHelper</li>
+      <li><b>3</b>PessoaRecord</li>
+      <li><b>4</b>ServicoEmail</li>
+      <li><b>5</b>ClienteRecord</li>
+      <li><b>6</b>Gerenciador + JSON</li>
+      <li><b>7</b>Menu com while</li>
+    </ol>
+    <div class="chips"><b>⌨️ Só Console</b><b>📦 Zero pacotes externos</b><b>🧩 Herança + Interface</b><b>📚 Dictionary</b><b>💾 JSON</b></div>
+   </div>
+    <img class="capa-img" src="capa.jpg" width="1200" height="628" alt="Capa: Revisão 1º Trimestre C#">
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= CAPÍTULO 0 ======================= -->
+<section class="cap" id="c0">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c5)">0</div><h2>Como usar este manual</h2></div>
+  <p class="lead">Leia na ordem, com o Visual Studio aberto ao lado. Cada passo termina com um <b>checkpoint</b>: compile e rode antes de seguir.</p>
+
+  <div class="box warn"><b class="t">O sistema só começa no capítulo 7</b><p>Os capítulos 1 a 6 são a base: Python→C#, métodos, <code class="i">static</code>, <code class="i">readonly</code>, herança, interface e arquivos/JSON. O código do sistema só aparece no <b>capítulo 7</b> (Passo 0).</p><p>Quem já domina tudo isso pode ir direto ao capítulo 7. <b>Mas atenção: não pule as explicações se ainda tiver dúvida.</b> É nelas que está o porquê de cada linha, e sem isso o código do capítulo 7 vira decoreba.</p></div>
+
+  <div class="two">
+    <div class="card o"><h4>🔢 Números coloridos</h4><p>Nos blocos de código, cada pedacinho importante tem um <b>número</b>. A explicação dele está na legenda logo abaixo. <i>Na tela, passe o mouse na legenda e o código acende.</i></p></div>
+    <div class="card t"><h4>📦 Caixas coloridas</h4><p>🐍 <b>Ponte Python</b> compara com o que você já sabe.<br>⚠️ <b>Cuidado</b> = erro comum.<br>🧠 <b>Pare e pense</b> = desafio rápido.<br>💡 <b>Dica</b> · ✅ <b>Checkpoint</b></p></div>
+  </div>
+
+  <div class="box tip"><b class="t">Uma palavrinha do professor</b><p>Tentei usar neste manual o modelo de dicas, sugestões e explicações que costumo colocar nos meus livros, para atender vocês melhor.</p></div>
+
+  <h3>O que vamos construir</h3>
+  <p>Um menu que roda no terminal e <b>não fecha</b> até você escolher “4 - Encerrar”. Isso é um laço <code class="i">while</code> repetindo um <code class="i">switch</code>:</p>
+<pre class="term">==================================================
+    SISTEMA DE GESTÃO DE USUÁRIOS &amp; CLIENTES
+==================================================
+1 - Adicionar Usuário
+2 - Listar Todos os Usuários
+3 - Buscar Usuário por CPF
+4 - Encerrar Programa
+==================================================
+Digite a opção desejada: <span class="u">2</span>
+
+Nome               | Telefone       | CPF              | E-mail
+--------------------------------------------------------------------------------
+Maria da Silva     | 11999990000    | 123.456.789-**   | maria@email.com</pre>
+
+  <h3>O mapa do projeto</h3>
+  <p>São 7 arquivos pequenos. Cada um tem <b>uma</b> responsabilidade. As setas mostram “quem usa quem”.</p>
+  <svg viewBox="0 0 800 390" width="100%" role="img" aria-label="Mapa das classes" style="margin:10px 0;max-width:820px">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2540"/></marker>
+      <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L11 6L1 11z" fill="#fff" stroke="#1f2540" stroke-width="1.3" stroke-linejoin="round"/></marker>
+    </defs>
+    <g font-family="Segoe UI, Arial" font-weight="700" font-size="17" text-anchor="middle" fill="#1f2540" stroke="#1f2540" stroke-width="2.5">
+      <rect x="280" y="10" width="210" height="70" rx="14" fill="#ece4ff"/><text x="385" y="40" stroke="none">CpfHelper</text><text x="385" y="62" stroke="none" font-size="13" font-weight="600">static class (ferramentas)</text>
+      <rect x="560" y="10" width="220" height="70" rx="14" fill="#ffe0ef"/><text x="670" y="40" stroke="none">PessoaRecord</text><text x="670" y="62" stroke="none" font-size="13" font-weight="600">abstract record (molde)</text>
+      <rect x="30" y="150" width="170" height="70" rx="14" fill="#ffe9d6"/><text x="115" y="180" stroke="none">Program</text><text x="115" y="202" stroke="none" font-size="13" font-weight="600">menu (while)</text>
+      <rect x="280" y="150" width="210" height="70" rx="14" fill="#dcf7f6"/><text x="385" y="180" stroke="none">GerenciadorClientes</text><text x="385" y="202" stroke="none" font-size="13" font-weight="600">Dictionary + JSON</text>
+      <rect x="560" y="150" width="220" height="70" rx="14" fill="#fff6cc"/><text x="670" y="180" stroke="none">ClienteRecord</text><text x="670" y="202" stroke="none" font-size="13" font-weight="600">record do cliente</text>
+      <rect x="560" y="290" width="220" height="70" rx="14" fill="#e6f9ec"/><text x="670" y="320" stroke="none">INotificavel</text><text x="670" y="342" stroke="none" font-size="13" font-weight="600">interface (contrato)</text>
+      <rect x="280" y="290" width="210" height="70" rx="14" fill="#ffe9d6"/><text x="385" y="320" stroke="none">ServicoEmail</text><text x="385" y="342" stroke="none" font-size="13" font-weight="600">static class (e-mail)</text>
+      <g fill="none" marker-end="url(#ar)">
+        <line x1="200" y1="185" x2="278" y2="185"/>
+        <line x1="490" y1="185" x2="558" y2="185"/>
+        <line x1="670" y1="150" x2="670" y2="82" marker-end="url(#tri)"/>
+        <line x1="670" y1="220" x2="670" y2="288" stroke-dasharray="7 6" marker-end="url(#tri)"/>
+        <line x1="560" y1="45" x2="492" y2="45"/>
+        <line x1="385" y1="150" x2="385" y2="82"/>
+        <line x1="600" y1="220" x2="488" y2="294"/>
+      </g>
+    </g>
+    <g font-family="Segoe UI, Arial" font-size="13" font-weight="600" fill="#5b6385">
+      <text x="206" y="173">usa (new)</text><text x="497" y="173">guarda</text>
+      <text x="678" y="118">herda ( : )</text><text x="678" y="262">assina contrato</text>
+      <text x="498" y="36">chama</text><text x="393" y="118">chama</text><text x="512" y="270">chama</text>
+    </g>
+  </svg>
+  <div class="box tip"><b class="t">Como ler o diagrama</b>
+    <p>Cada <b>caixa</b> é um arquivo. Cada <b>seta</b> lê-se assim: <b>“quem está na ponta sem seta USA quem está na ponta com seta”</b>. O texto em cima da seta diz <i>como</i> usa. Comece pelo <code class="i">Program</code>, à esquerda, e siga as setas:</p>
+    <ol>
+      <li><code class="i">Program</code> ➜ <code class="i">GerenciadorClientes</code>: o menu <b>usa</b> (cria com <code class="i">new</code>) o gerenciador, que é quem cuida dos clientes.</li>
+      <li><code class="i">GerenciadorClientes</code> ➜ <code class="i">ClienteRecord</code>: o gerenciador <b>guarda</b> os clientes na sua tabela.</li>
+      <li><code class="i">GerenciadorClientes</code> ➜ <code class="i">CpfHelper</code>: ao buscar ou deletar por CPF, ele <b>chama</b> a ferramenta para <b>limpar</b> o que o usuário digitou (com ou sem pontos) e conseguir comparar com o CPF guardado na tabela.</li>
+      <li><code class="i">ClienteRecord</code> ➜ <code class="i">PessoaRecord</code>: o cliente <b>herda</b> de <code class="i">PessoaRecord</code> (o <code class="i">:</code> no código): ganha <b>Nome, Telefone, E-mail e CPF</b> sem escrever tudo de novo. Ponta de <b>triângulo branco</b>.</li>
+      <li><code class="i">PessoaRecord</code> ➜ <code class="i">CpfHelper</code>: ao <b>criar</b> uma pessoa, o construtor <b>chama</b> a ferramenta para limpar o CPF <b>antes de guardar</b>. Também a chama quando pedem o CPF formatado ou mascarado.</li>
+      <li><code class="i">ClienteRecord</code> ➜ <code class="i">ServicoEmail</code>: para notificar, o cliente <b>chama</b> a ferramenta de e-mail.</li>
+      <li><code class="i">ClienteRecord</code> ┄➜ <code class="i">INotificavel</code>: a seta <b>tracejada</b> com triângulo branco significa <b>assina contrato</b> (implementa a interface).</li>
+    </ol>
+    <p><b>Dica de leitura:</b> seta preta cheia = “usa ou chama”. <b>Triângulo branco</b> = relação de “é um”: contínua é herança, tracejada é contrato (interface). Esse é o padrão do <b>UML</b>, que vocês provavelmente estão vendo ou verão no projeto de bloco. Se uma caixa só recebe setas (como <code class="i">CpfHelper</code>), ela só <b>é usada</b> e não usa ninguém: é uma ferramenta de base. (O mapa é um resumo: mostra as ligações principais, não todas as chamadas do código.)</p>
+  </div>
+  <div class="box tip"><b class="t">Por que o CpfHelper aparece em dois lugares? Não é ambíguo?</b>
+    <p>Não é ambíguo: são <b>momentos diferentes</b> em que o CPF precisa de tratamento, e a ferramenta é a <b>mesma</b> nos dois. Veja:</p>
+    <table>
+      <tr><th>Quem</th><th>Quando</th><th>O que pede ao CpfHelper</th></tr>
+      <tr><td><code>PessoaRecord</code></td><td>ao <b>criar</b> a pessoa e ao <b>exibir</b></td><td>limpar para guardar; formatar ou mascarar para mostrar</td></tr>
+      <tr><td><code>GerenciadorClientes</code></td><td>ao <b>buscar</b> ou <b>deletar</b></td><td>limpar o que foi digitado; mascarar no histórico</td></tr>
+      <tr><td><code>Program</code> (não está no mapa)</td><td>ao <b>cadastrar</b></td><td>validar se tem 11 números</td></tr>
+    </table>
+    <p><b>Na prática</b>, o caminho de um CPF no sistema:</p>
+    <table>
+      <tr><th>Situação</th><th>O usuário digita</th><th>O que o sistema usa</th></tr>
+      <tr><td><b>Cadastrar</b></td><td><code>123.456.789-01</code></td><td>limpa ➜ guarda <code>12345678901</code> (é a chave no JSON)</td></tr>
+      <tr><td><b>Buscar</b> com pontos e traço</td><td><code>123.456.789-01</code></td><td>limpa ➜ <code>12345678901</code> ➜ acha a pessoa</td></tr>
+      <tr><td><b>Buscar</b> só com números</td><td><code>12345678901</code></td><td>já está limpo ➜ <code>12345678901</code> ➜ acha a <b>mesma</b> pessoa</td></tr>
+      <tr><td><b>Mostrar na tela</b></td><td>—</td><td>mascara ➜ <code>123.456.789-**</code> (os 2 últimos dígitos ficam escondidos <b>por segurança</b>: é um <b>padrão de mercado</b> para dados sensíveis)</td></tr>
+    </table>
+    <p>Cuidar <b>especificamente disso</b> (limpar, validar, formatar e mascarar o CPF) é a responsabilidade do <code class="i">CpfHelper</code>. Nenhuma outra classe tem esse código.</p>
+    <p><b>Por que ele é <code class="i">static</code>?</b> Porque não precisa ser criado com <code class="i">new</code>: ele <b>não guarda dados próprios</b>, só tem métodos utilitários, de <b>uso geral</b>, que recebem um texto e devolvem outro. Qualquer classe chama direto pelo nome, <code class="i">CpfHelper.Sanitizar(...)</code>, sem saber quem o chama e sem precisar de um objeto. (Se tentar escrever <code class="i">new CpfHelper()</code>, o compilador nem deixa.)</p>
+    <p><b>A ideia por trás:</b> isso é uma <b>regra de negócio</b> do sistema: o CPF é guardado sempre <b>limpo</b> (só números), inclusive como chave do JSON (a regra completa está no Passo 2). Então, toda vez que ele <i>entra</i> (cadastro, busca, exclusão), alguém limpa. Toda vez que ele <i>sai</i> na tela, alguém formata. Em vez de cada classe escrever o seu próprio código de limpeza, <b>escrevemos uma vez</b> no <code class="i">CpfHelper</code> e todo mundo reaproveita. Esse é o papel de uma classe <code class="i">static</code> de ferramentas: <b>uma regra, em um só lugar</b>. Se o formato do CPF mudar, mexemos em <b>um</b> arquivo só.</p>
+  </div>
+  <div class="box think"><b class="t">Pare e pense</b><p>Olhe o mapa: por que o <code class="i">Program</code> <b>não</b> guarda clientes ele mesmo? (Resposta: quem cuida da tabela de clientes é só o <code class="i">GerenciadorClientes</code>. Cada peça faz uma coisa.)</p></div>
+
+  <h3>Organizando em pastas</h3>
+  <p>Os 7 arquivos ficam em <b>4 pastas</b>, separadas pelo tipo de trabalho:</p>
+<pre class="term w">csharp-livecode-tri1-revisao/
+├── Program.cs                    ← o menu (ponto de entrada)
+├── <b>Interfaces/</b>                   ← contratos
+│   └── INotificavel.cs
+├── <b>Models/</b>                       ← os dados (molde + cliente)
+│   ├── PessoaRecord.cs
+│   └── ClienteRecord.cs
+├── <b>Services/</b>                     ← quem faz o trabalho
+│   ├── GerenciadorClientes.cs
+│   └── ServicoEmail.cs
+└── <b>Helpers/</b>                      ← ferramentas pequenas
+    └── CpfHelper.cs</pre>
+  <div class="box tip"><b class="t">Pasta não é namespace</b><p>As pastas servem só para <b>organizar</b> os arquivos na tela. O <b>namespace</b> é o “sobrenome” do código e é <b>independente</b> da pasta. Neste projeto todos usam o mesmo (<code class="i">CsharpLivecodeTri1Revisao</code>), por isso nenhum arquivo precisa de <code class="i">using</code> para enxergar os outros.</p></div>
+
+  <h4 style="margin:18px 0 4px">Então quando vale criar namespaces diferentes?</h4>
+  <p>Quando o “sobrenome” único deixa de ser suficiente. Os casos mais comuns:</p>
+  <ul>
+    <li><b>Duas classes com o mesmo nome.</b> É o motivo número 1. Um sistema de vendas e um de suporte podem ter, cada um, a sua classe <code class="i">Cliente</code>. O namespace diz de qual delas estamos falando.</li>
+    <li><b>Projeto grande, dividido por assunto.</b> <code class="i">Vendas</code>, <code class="i">Estoque</code>, <code class="i">Financeiro</code>: cada área com o seu namespace, para ninguém se perder.</li>
+    <li><b>Projeto dividido em camadas.</b> Por exemplo <code class="i">MeuApp.Models</code> e <code class="i">MeuApp.Services</code>, normalmente seguindo as pastas. (Em projetos profissionais é comum o namespace acompanhar as pastas. Aqui não fazemos isso de propósito, para simplificar.)</li>
+    <li><b>Bibliotecas de terceiros.</b> Quem publica uma biblioteca usa um namespace próprio para os nomes dela não baterem com os do seu código. O próprio .NET faz isso: <code class="i">System.Text.Json</code>, <code class="i">System.IO</code>, <code class="i">System.Net.Mail</code>. Existem até dois <code class="i">Timer</code> no .NET, em <code class="i">System.Timers</code> e <code class="i">System.Threading</code>.</li>
+  </ul>
+  <p><b>Arquivo 1</b> — a classe <code class="i">Cliente</code> do sistema de vendas:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Vendas/Cliente.cs">// Arquivo Vendas/Cliente.cs
+«1|namespace» «2|Vendas»;
+public class Cliente { }</script>
+    <ol class="legend">
+      <li data-k="1"><b>namespace</b> — declara o “sobrenome” para tudo que está neste arquivo.</li>
+      <li data-k="2"><b>Vendas</b> — o sobrenome escolhido. Esta classe é a <b>Vendas.Cliente</b>.</li>
+    </ol>
+  </figure>
+  <p><b>Arquivo 2</b> — outro arquivo, <b>separado</b>, com uma classe de <b>mesmo nome</b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Suporte/Cliente.cs">// Arquivo Suporte/Cliente.cs
+«1|namespace» «2|Suporte»;
+public class Cliente { }</script>
+    <ol class="legend">
+      <li data-k="1"><b>namespace</b> — de novo, o sobrenome do arquivo.</li>
+      <li data-k="2"><b>Suporte</b> — sobrenome diferente. Esta classe é a <b>Suporte.Cliente</b>. O mesmo nome <code class="i">Cliente</code> convive sem erro porque os sobrenomes são diferentes.</li>
+    </ol>
+  </figure>
+  <p><b>Arquivo 3</b> — em qualquer outro lugar do projeto, para usar as duas, escrevemos o <b>nome completo</b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs (ou outro arquivo)">// Em outro lugar, usando as duas:
+«1|Vendas.Cliente» a = new Vendas.Cliente();
+«2|Suporte.Cliente» b = new Suporte.Cliente();</script>
+    <ol class="legend">
+      <li data-k="1"><b>Vendas.Cliente</b> — “nome completo”: <i>sobrenome.nome</i>. Deixa claro que queremos a classe de Vendas.</li>
+      <li data-k="2"><b>Suporte.Cliente</b> — e aqui, a classe de Suporte. Sem confusão.</li>
+    </ol>
+  </figure>
+  <div class="box tip"><b class="t">E o <code class="i">using</code>?</b><p>Escrever o nome completo toda hora cansa. Com <code class="i">using Vendas;</code> no topo do arquivo, você pode escrever só <code class="i">Cliente</code>. É por isso que o código usa <code class="i">using System;</code> para poder escrever <code class="i">Console</code> em vez de <code class="i">System.Console</code>.</p></div>
+  <div class="box warn"><b class="t">Cuidado</b><p>Quando duas classes têm o <b>mesmo nome</b>, o <code class="i">using</code> não ajuda: dá conflito (<b>erro CS0104: referência ambígua</b>), porque o compilador não sabe qual das duas você quer. Nesses casos escrevemos o <b>nome completo</b>, como no exemplo acima.</p></div>
+</section>
+
+<!-- ======================= CAPÍTULO 1 ======================= -->
+<section class="cap" id="c1">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c2)">1</div><h2>Da ponte Python ➜ C#</h2></div>
+  <p class="lead">Você já sabe programar. O C# só pede que você seja mais <b>explícito</b>: diga o tipo de cada coisa e arrume tudo dentro de chaves.</p>
+
+  <table>
+    <tr><th style="width:26%">Ideia</th><th>🐍 Python</th><th>🔷 C#</th></tr>
+    <tr><td>Variável</td><td class="col-py"><code>nome = "Ana"</code></td><td class="col-cs"><code>string nome = "Ana";</code></td></tr>
+    <tr><td>Bloco de código</td><td class="col-py">Recuo (indentação)</td><td class="col-cs">Chaves <code>{ }</code> e <code>;</code> no fim da linha</td></tr>
+    <tr><td>Função</td><td class="col-py"><code>def somar(a, b):</code></td><td class="col-cs"><code>public static int Somar(int a, int b)</code></td></tr>
+    <tr><td>Mostrar na tela</td><td class="col-py"><code>print(f"Oi {nome}")</code></td><td class="col-cs"><code>Console.WriteLine($"Oi {nome}");</code></td></tr>
+    <tr><td>Ler do teclado</td><td class="col-py"><code>input()</code></td><td class="col-cs"><code>Console.ReadLine()</code></td></tr>
+    <tr><td>Dicionário</td><td class="col-py"><code>d = {}</code></td><td class="col-cs"><code>Dictionary&lt;string, Cliente&gt; d = new Dictionary&lt;string, Cliente&gt;();</code></td></tr>
+    <tr><td>Chave existe?</td><td class="col-py"><code>if cpf in d:</code></td><td class="col-cs"><code>d.ContainsKey(cpf)</code> ou <code>d.TryGetValue(...)</code></td></tr>
+    <tr><td>Valor “vazio”</td><td class="col-py"><code>None</code></td><td class="col-cs"><code>null</code></td></tr>
+    <tr><td>Tratar erro</td><td class="col-py"><code>try / except</code></td><td class="col-cs"><code>try / catch</code></td></tr>
+    <tr><td>Objeto C# ➜ <b>texto</b> JSON</td><td class="col-py"><code>json.dumps(d)</code></td><td class="col-cs"><code>JsonSerializer.Serialize(d)</code></td></tr>
+    <tr><td><b>Texto</b> JSON ➜ Objeto C#</td><td class="col-py"><code>json.loads(texto)</code></td><td class="col-cs"><code>JsonSerializer.Deserialize&lt;T&gt;(texto)</code></td></tr>
+    <tr><td>Gravar / ler o texto no <b>arquivo</b></td><td class="col-py"><code>open(...).write(texto)</code> / <code>open(...).read()</code></td><td class="col-cs"><code>File.WriteAllText(caminho, texto)</code> / <code>File.ReadAllText(caminho)</code></td></tr>
+    <tr><td>Comentário</td><td class="col-py"><code># texto</code></td><td class="col-cs"><code>// texto</code></td></tr>
+  </table>
+
+  <div class="box tip"><b class="t">Serialize não salva!</b><p><code class="i">Serialize</code> só <b>converte</b> o objeto em um <b>texto no formato JSON</b>, pronto para ser salvo. Quem grava esse texto no arquivo é outra ferramenta (<code class="i">File.WriteAllText</code>). São dois passos, e o capítulo 6 mostra isso com calma.</p></div>
+
+  <div class="box warn"><b class="t">Cuidado — 3 diferenças que mais pegam</b>
+    <p><b>1)</b> Em C# maiúscula e minúscula são <b>letras diferentes</b>: <code class="i">Nome</code> ≠ <code class="i">nome</code>.<br>
+    <b>2)</b> Todo código vive <b>dentro de uma classe</b> (não existem funções soltas no arquivo). <i>Existe um modo que parece quebrar essa regra; veja a caixa logo abaixo.</i><br>
+    <b>3)</b> Esqueceu o <code class="i">;</code>? O programa não compila. É o erro nº 1 de todo iniciante — normal!</p></div>
+
+  <div class="box think"><b class="t">E o modo “sem classe”? (instruções de nível superior)</b>
+    <p>Vale o aviso: desde o <b>C# 9</b> (e nos projetos novos do <b>.NET 6</b> em diante) o <code class="i">Program.cs</code> pode ter <b>só isto</b>, sem <code class="i">class</code> e sem <code class="i">Main</code>:</p>
+<pre class="term">Console.WriteLine("Olá, mundo!");</pre>
+    <p>Isso se chama <b>top-level statements</b> (instruções de nível superior). Parece Python, mas <b>a regra continua valendo</b>: por baixo dos panos, o compilador cria uma classe <code class="i">Program</code> com um <code class="i">Main</code> e coloca o seu código dentro. Só ficou <b>escondido</b>.</p>
+    <p><b>Quando faz sentido usar:</b></p>
+    <ul>
+      <li>Scripts curtos, testes rápidos e protótipos.</li>
+      <li>Exemplos de aula bem pequenos.</li>
+      <li>Programas de poucas linhas que não vão crescer.</li>
+    </ul>
+    <p><b>Limites:</b> só <b>um</b> arquivo do projeto pode usar esse modo (o <code class="i">Program.cs</code>). Todas as outras classes continuam normais, com <code class="i">class</code>. E as “funções soltas” que você escrever ali viram métodos locais do <code class="i">Main</code> escondido.</p>
+    <p><b>Por que não usamos aqui?</b> Este projeto é para vocês <b>enxergarem a estrutura</b>: <code class="i">class Program</code>, <code class="i">static void Main</code>, <code class="i">public</code>, <code class="i">static</code>. Se o compilador esconde tudo isso, fica difícil entender o que está acontecendo. Quando você entender o que o compilador gera, o modo curto passa a ser só um atalho. (No Passo 0 você vai ver essa opção na criação do projeto: “Não use instruções de nível superior”.)</p>
+  </div>
+
+  <div class="quiz" data-a="1">
+    <p class="q">Qual linha declara uma variável de texto corretamente em C#?</p>
+    <button>nome = "Ana"</button><button>string nome = "Ana";</button><button>var nome: string = "Ana"</button>
+    <p class="exp">C# exige o <b>tipo</b> antes do nome (<code class="i">string</code>) e o <b>ponto e vírgula</b> no final.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 2 ======================= -->
+<section class="cap" id="c2">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c3)">2</div><h2>Vamos criar um método?</h2></div>
+  <p class="lead">Em Python você escreve <code class="i">def</code>. Em C# a “função” se chama <b>método</b> e tem mais peças. Vamos desmontar uma, palavra por palavra.</p>
+
+  <h3>A anatomia de um método</h3>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">«1|public» «2|static» «3|int» «4|Somar»(«5|int a, int b»)
+«6|{»
+    «7|return» a + b;
+«6|}»</script>
+    <ol class="legend">
+      <li data-k="1"><b>public</b> — <i>quem pode chamar</i>. “public” = qualquer arquivo do projeto. (O contrário é <b>private</b>: só a própria classe.)</li>
+      <li data-k="2"><b>static</b> — o método pertence à <b>classe</b>, não a um objeto. Chamamos sem usar <code class="i">new</code>. (Veja o capítulo 3.)</li>
+      <li data-k="3"><b>int</b> — <i>tipo de retorno</i>: este método <b>devolve</b> um número inteiro. Quem chamar recebe um <code class="i">int</code> de volta. Aqui cabe <b>qualquer tipo do C#</b>: <code class="i">int</code>, <code class="i">string</code>, <code class="i">bool</code>, <code class="i">ClienteRecord</code>, <code class="i">List&lt;string&gt;</code>...</li>
+      <li data-k="4"><b>Somar</b> — o nome. Em C# métodos começam com <b>Maiúscula</b> (PascalCase).</li>
+      <li data-k="5"><b>(int a, int b)</b> — os <i>parâmetros</i>: o que o método precisa receber. Cada um tem <b>tipo + nome</b>.</li>
+      <li data-k="6"><b>{ }</b> — o corpo do método: tudo que ele faz fica entre as chaves.</li>
+      <li data-k="7"><b>return</b> — devolve o resultado e <b>encerra</b> o método. O valor precisa ser do tipo declarado em <span class="n c3" style="margin:0 2px">3</span>.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+
+  <div class="box py"><b class="t">Ponte Python</b>
+    <p><code class="i">def somar(a, b): return a + b</code> &nbsp;➜&nbsp; em C# a ideia é a mesma, mas veja o que muda: quem pode chamar (<code class="i">public</code>), o tipo que volta (<code class="i">int</code>) e o tipo de cada parâmetro (<code class="i">int a</code>). (O <code class="i">static</code> do exemplo acima vemos no capítulo 3.)</p></div>
+
+  <h3>E se o método não devolve nada? Entra o <code class="i">void</code></h3>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+public static «1|void» Saudar(«2|string nome»)
+{
+    Console.WriteLine($"Oi, {nome}!");
+    «3|// sem return aqui»
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>void</b> — “vazio”: o método <b>só faz uma ação</b> (imprime, salva, pergunta) e <b>não devolve nada</b>.</li>
+      <li data-k="2"><b>string nome</b> — parâmetro normal do tipo texto.</li>
+      <li data-k="3"><b>sem return</b> — em um método <code class="i">void</code> não precisa de <code class="i">return</code>. Ele só pode aparecer sozinho (<code class="i">return;</code>) para <b>sair mais cedo</b>. Veja o exemplo logo abaixo.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px"><code class="i">return;</code> sozinho: sair do método mais cedo</h4>
+  <p>Dentro de um método <code class="i">void</code>, o <code class="i">return;</code> (sem valor) <b>encerra o método na hora</b>. É muito usado com um <code class="i">if</code> para tratar o caso problemático logo no começo, <b>sem precisar de um <code class="i">else</code></b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+public static void Saudar(string nome)
+{
+    «1|if» (string.IsNullOrWhiteSpace(nome))
+    {
+        Console.WriteLine("Nome vazio!");
+        «2|return;»
+    }
+
+    Console.WriteLine($"Oi, {nome}!");   «3|// fora do if»
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>if</b> — testa o problema <b>logo no começo</b>: o nome veio vazio? Chamamos isso de <b>cláusula de guarda</b> (<i>guard clause</i>). Usamos várias no <code class="i">Program.cs</code>.</li>
+      <li data-k="2"><b>return;</b> — encerra o método <b>agora</b>. Nada abaixo dele é executado, nem o que está fora do <code class="i">if</code>.</li>
+      <li data-k="3"><b>fora do if</b> — só roda se o <code class="i">if</code> <b>não</b> tiver sido ativado. Se entrou no <code class="i">if</code>, o <code class="i">return;</code> já encerrou o método e esta linha <b>nunca é executada</b>.</li>
+    </ol>
+  </figure>
+  <table>
+    <tr><th>Chamada</th><th>Entra no <code>if</code>?</th><th>O que aparece na tela</th></tr>
+    <tr><td><code>Saudar("")</code></td><td>Sim</td><td><code>Nome vazio!</code> — e o método <b>termina aí</b> por causa do <code>return;</code></td></tr>
+    <tr><td><code>Saudar("Ana")</code></td><td>Não</td><td><code>Oi, Ana!</code> — o <code>if</code> é pulado e a linha de fora é executada</td></tr>
+  </table>
+  <div class="box tip"><b class="t">Por que não usar else?</b><p>Funcionaria e estaria correto, mas o código fica mais “aninhado”: <code class="i">if { ... } else { resto do método }</code>, com o <b>resto do método</b> empurrado para dentro de mais um nível de chaves. Quanto mais ifs, mais fundo o código vai.</p><p>Com o <code class="i">return;</code>, o caso de erro <b>sai primeiro</b> e o resto do método fica <b>sem recuo extra</b>. O resultado é um código:</p><ul><li><b>mais fácil de ler</b>: dá para seguir de cima para baixo, sem se perder em chaves dentro de chaves;</li><li><b>mais bonito</b>: reto, limpo, sem escadinha;</li><li><b>mais elegante</b>: cada problema é tratado e descartado logo no começo;</li><li><b>mais profissional</b>: é o estilo que você encontra em código de mercado.</li></ul></div>
+
+  <h4 style="margin:22px 0 4px">Recapitulando os retornos</h4>
+  <table>
+    <tr><th></th><th>Tem um <b>tipo</b> (int, string, bool...)</th><th>Tem <b>void</b></th></tr>
+    <tr><td><b>Devolve algo?</b></td><td>✅ Sim, um valor desse tipo</td><td>❌ Não devolve nada</td></tr>
+    <tr><td><b>Precisa de return?</b></td><td>Sim: <code>return valor;</code></td><td>Não (mas aceita <code>return;</code> vazio, para sair mais cedo quando desejado)</td></tr>
+    <tr><td><b>No nosso projeto</b></td><td><code>Sanitizar</code> (string), <code>EhValido</code> (bool)</td><td><code>MenuCadastrar</code>, <code>EnviarNotificacao</code></td></tr>
+  </table>
+
+  <h3>Os 3 jeitos de passar um parâmetro</h3>
+  <p>Imagine que o parâmetro é uma <b>folha de papel</b> que você entrega para o método:</p>
+  <div class="two">
+    <div class="card o"><h4>📄 Normal</h4><p>Você entrega uma <b>fotocópia</b>. O método pode rabiscar à vontade: o original continua igual.</p></div>
+    <div class="card t"><h4>📝 <code>ref</code></h4><p>Você entrega a <b>folha original</b>. Se o método rabiscar, o seu original <b>muda</b>.</p></div>
+  </div>
+  <div class="card p" style="margin-bottom:16px"><h4>🧾 <code>out</code></h4><p>Você entrega uma <b>folha em branco</b>, e o método é <b>obrigado a preencher</b> antes de terminar. É o jeito de um método devolver <b>mais de um resultado</b>.</p></div>
+
+  <h4 style="margin:22px 0 4px">① Parâmetro normal (cópia)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+public static void DobrarNormal(«1|int n»)
+{
+    n = n * 2;          // muda só a CÓPIA
+}
+
+int x = 5;
+DobrarNormal(x);
+Console.WriteLine(x);   // imprime 5</script>
+    <ol class="legend one">
+      <li data-k="1"><b>int n</b> — recebe uma <b>cópia</b> do valor de <code class="i">x</code>. Mudar <code class="i">n</code> não mexe em <code class="i">x</code>.</li>
+    </ol>
+  </figure>
+  <div class="mem"><div class="bx"><small>x (original)</small>5</div><span class="arrow">➜ cópia ➜</span><div class="bx"><small>n (cópia)</small>5 → 10</div><span>… e o <b>x continua 5</b></span></div>
+
+  <h4 style="margin:22px 0 4px">② <code class="i">ref</code> — o método mexe no original</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+public static void DobrarComRef(«1|ref» int n)
+{
+    n = n * 2;          // muda o ORIGINAL
+}
+
+int x = 5;
+DobrarComRef(«2|ref» x);
+Console.WriteLine(x);   // imprime 10</script>
+    <ol class="legend">
+      <li data-k="1"><b>ref</b> na declaração — “este parâmetro é uma <b>referência</b> à variável de quem chamou”.</li>
+      <li data-k="2"><b>ref</b> na chamada — você <b>precisa escrever de novo</b> ao chamar. É de propósito: deixa claro que a variável pode mudar.</li>
+    </ol>
+  </figure>
+  <div class="box warn"><b class="t">Regra do ref</b><p>A variável <b>já precisa ter valor</b> antes de ser passada com <code class="i">ref</code>. <code class="i">int x; DobrarComRef(ref x);</code> dá erro (CS0165).</p></div>
+
+  <h4 style="margin:22px 0 4px">③ <code class="i">out</code> — o método devolve um resultado extra</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+public static «1|bool» TentarDividir(int a, int b, «2|out int resultado»)
+{
+    if (b == 0)
+    {
+        «3|resultado = 0;»
+        return false;
+    }
+
+    «3|resultado = a / b;»
+    return true;
+}
+
+if (TentarDividir(10, 2, «4|out int r»))
+{
+    Console.WriteLine(r);   // 5
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>bool</b> — o retorno “oficial”: <b>deu certo?</b> (true / false).</li>
+      <li data-k="2"><b>out int resultado</b> — o <b>segundo retorno</b>, entregue pelo parâmetro.</li>
+      <li data-k="3"><b>resultado = ...</b> — com <code class="i">out</code> você é <b>obrigado</b> a atribuir valor em <b>todos</b> os caminhos antes de sair (senão: erro CS0177).</li>
+      <li data-k="4"><b>out int r</b> — na chamada você já <b>declara a variável</b> <code class="i">r</code> ali mesmo. Ela só recebe valor depois que o método rodar. Esse é o padrão da <b>maioria dos métodos <code class="i">Try</code> do C#</b>: <code class="i">int.TryParse(texto, out int n)</code>, <code class="i">dicionario.TryGetValue(chave, out ClienteRecord c)</code>... Eles devolvem <code class="i">bool</code> (“deu certo?”) e entregam o valor pelo <code class="i">out</code>.</li>
+    </ol>
+  </figure>
+
+  <table>
+    <tr><th></th><th>normal</th><th><code>ref</code></th><th><code>out</code></th></tr>
+    <tr><td>O que o método recebe</td><td>cópia</td><td>o original</td><td>uma variável “vazia”</td></tr>
+    <tr><td>Precisa de valor antes?</td><td>sim</td><td><b>sim</b></td><td>não</td></tr>
+    <tr><td>Método precisa atribuir valor antes de encerrar?</td><td>não</td><td>não</td><td><b>sim, sempre</b></td></tr>
+    <tr><td>Precisa passar algo junto com o parâmetro?</td><td>não</td><td><code>ref</code></td><td><code>out</code></td></tr>
+    <tr><td>Uso típico</td><td>quase tudo</td><td>trocar/alterar variável</td><td>padrão <b>TryXxx</b></td></tr>
+  </table>
+
+  <div class="box tip"><b class="t">Onde vemos isso no nosso projeto?</b>
+    <p>O <code class="i">out</code> aparece em <code class="i">TentarBuscarPorCpf(string cpf, out ClienteRecord cliente)</code> — mesmo padrão do <code class="i">int.TryParse</code> e do <code class="i">dicionario.TryGetValue</code>. O <code class="i">ref</code> é só para você entender: nosso projeto não precisa dele.</p></div>
+
+  <div class="quiz" data-a="1">
+    <p class="q">Um método tem a assinatura <code>public static void Imprimir(string texto)</code>. O que podemos dizer?</p>
+    <button>Devolve uma string</button><button>Qualquer arquivo pode chamar e ele não devolve nada</button><button>Só a própria classe pode chamar</button>
+    <p class="exp"><b>public</b> = qualquer um chama · <b>static</b> = sem <code class="i">new</code> · <b>void</b> = não devolve nada · <b>string texto</b> = recebe um texto.</p>
+  </div>
+  <div class="quiz" data-a="0">
+    <p class="q">Qual palavra obriga o método a atribuir um valor ao parâmetro antes de terminar?</p>
+    <button>out</button><button>ref</button><button>static</button>
+    <p class="exp"><code class="i">out</code> = a folha em branco que <b>precisa</b> ser preenchida.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 3 ======================= -->
+<section class="cap" id="c3">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c4)">3</div><h2>O que é esse tal de <code style="font-size:.8em">static</code>?</h2></div>
+  <p class="lead">É a palavra que mais confunde. Vamos resolver de uma vez, com a analogia da <b>planta da casa</b>.</p>
+
+  <div class="two">
+    <div class="card o"><h4>🏠 Classe normal = planta de casa</h4><p>Cada <code class="i">new</code> <b>constrói uma casa</b> com os móveis dela. Duas casas, dois conjuntos de móveis separados.</p><p><code class="i">Casa casa1 = new Casa();</code><br><code class="i">Casa casa2 = new Casa();</code></p></div>
+    <div class="card t"><h4>🧰 static = caixa de ferramentas</h4><p>Não existe “casa”. A ferramenta está disponível para todo mundo, pelo <b>nome da classe</b>, sem construir nada.</p><p><code class="i">CpfHelper.Sanitizar("123.456...")</code></p></div>
+  </div>
+
+  <h3>Os três usos do static no nosso projeto</h3>
+  <table>
+    <tr><th>Onde</th><th>O que significa</th><th>No projeto</th></tr>
+    <tr><td><b>static class</b></td><td>A classe inteira é uma caixa de ferramentas. <b>Nunca</b> vira objeto (não dá <code>new</code>). <b>Todos</b> os membros dela precisam ser <code>static</code>.</td><td><code>public static class CpfHelper</code></td></tr>
+    <tr><td><b>método static</b> dentro de classe normal</td><td>A classe pode virar objeto, mas <b>este método</b> não depende de nenhum objeto. Chamamos pelo nome da classe.</td><td><code>public static void Main(...)</code> dentro de <code>public class Program</code></td></tr>
+    <tr><td><b>campo static</b></td><td>Existe <b>um só</b>, da classe e não de cada objeto. Bom para valores compartilhados, como as configurações do <code>ServicoEmail</code>. Explicação logo abaixo.</td><td><code>private static readonly string SmtpServer</code></td></tr>
+  </table>
+
+  <h4 style="margin:22px 0 4px">O que é um campo (atributo) <code class="i">static</code>?</h4>
+  <p>Voltando à analogia: o campo normal é um <b>móvel de cada casa</b>. O campo <code class="i">static</code> é a <b>portaria do condomínio</b>: existe uma só e todas as casas usam a mesma.</p>
+  <table>
+    <tr><th></th><th>Campo normal</th><th>Campo <code>static</code></th></tr>
+    <tr><td><b>Quantos existem?</b></td><td>Um <b>por objeto</b> (cada casa tem o seu)</td><td>Um <b>só</b>, pertence à <b>classe</b> (uma portaria para todas)</td></tr>
+    <tr><td><b>Como acessar?</b></td><td>Pelo objeto: <code>casa1.Cor</code></td><td><b>Pelo nome da classe</b>: <code>Casa.Total</code>. <code>casa1.Total</code> e <code>this.Total</code> (pelo objeto) dão erro</td></tr>
+    <tr><td><b>O valor pode mudar?</b></td><td>Sim (a não ser que seja <code>readonly</code>)</td><td>Sim (a não ser que seja <code>readonly</code>)</td></tr>
+  </table>
+  <p><b>O campo static é da classe, e não do objeto.</b> Quem usa é a <b>classe</b>, pelo nome. A instância (o objeto criado com <code class="i">new</code>) <b>não tem acesso a ele pelo <code class="i">this</code></b>, porque o <code class="i">this</code> significa “este objeto”, e o campo static <b>não pertence a objeto nenhum: ele pertence à classe</b>.</p>
+  <p>É como ter uma classe que <b>pode ser instanciada</b>, mas que também tem atributos e métodos feitos para serem usados como <b>ferramentas de uso geral</b>, sem precisar de um objeto. Isso é <b>bem comum</b>: o nosso <code class="i">Program</code> é uma classe normal e tem o <code class="i">static void Main</code>; e no próprio C# usamos <code class="i">DateTime.Now</code>, <code class="i">int.TryParse(...)</code> e <code class="i">string.IsNullOrWhiteSpace(...)</code>, que são membros <code class="i">static</code> de tipos que também podem virar objetos. Veja:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">public class Casa
+{
+    public «1|static» int Total = 0;    // da CLASSE (um só)
+    public string Cor;                 // de cada OBJETO
+
+    public void Pintar()
+    {
+        this.Cor = "azul";             // ✅ campo normal: this funciona
+        «2|Casa.Total» = Casa.Total + 1;    // ✅ static: pelo nome da classe
+        «3|this.Total» = 5;                 // ❌ ERRO: this não enxerga static
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>static</b> — este campo pertence à <b>classe</b> <code class="i">Casa</code>. Existe um só, mesmo que você crie 100 casas.</li>
+      <li data-k="2"><b>Casa.Total</b> — o jeito certo: <b>nome da classe</b>, ponto, nome do campo. (Dentro da própria classe <code class="i">Casa</code> também vale escrever só <code class="i">Total</code>, sem o nome da classe.)</li>
+      <li data-k="3"><b>this.Total</b> — erro de compilação (<b>CS0176</b>). O <code class="i">this</code> aponta para o <b>objeto</b>, e o static não está no objeto. O mesmo vale para <code class="i">casa1.Total</code>.</li>
+    </ol>
+  </figure>
+
+  <div class="box warn"><b class="t">static não quer dizer “constante”</b><p>Apesar do nome (“estático”), um campo <code class="i">static</code> <b>pode mudar</b>: se ele <b>não</b> for <code class="i">readonly</code>, qualquer parte do programa pode alterar o valor, e <b>todo mundo enxerga a mudança</b>, porque é um só. Quem decide se pode ou não mudar é o <code class="i">readonly</code>, e não o <code class="i">static</code>.</p></div>
+  <div class="box tip"><b class="t">Não se assuste!</b>
+    <p>Algumas coisas desta seção não serão usadas no live code, e tudo bem. Você poderá estudá-las com calma durante as férias para reforçar. O objetivo aqui é só <b>deixar o tópico apresentado</b>, para você voltar a ele mais à frente.</p>
+    <p>Durante o live code, o que mais importa agora será <b>consolidado</b>.</p>
+  </div>
+
+  <h3>Por que o <code class="i">Main</code> é static?</h3>
+  <p>Quem executa seu programa é o .NET. Ele precisa chamar o <code class="i">Main</code> <b>antes de existir qualquer objeto</b>. Se o <code class="i">Main</code> exigisse um objeto, seria “o ovo e a galinha”. Por isso: <code class="i">static void Main</code>.</p>
+
+  <div class="box warn"><b class="t">A regra de ouro</b>
+    <p>Um método <b>static</b> só enxerga outros itens <b>static</b> da mesma classe. Por isso, no <code class="i">Program</code>, todos os métodos que o <code class="i">Main</code> chama (<code class="i">MenuCadastrar</code>, <code class="i">LerTexto</code>...) também são <code class="i">static</code>.</p>
+<pre class="term r">class Program
+{
+    private GerenciadorClientes _g = new GerenciadorClientes();   // SEM static
+
+    static void Main()
+    {
+        _g.Adicionar(...);   // ❌ erro CS0120: precisa de um objeto (Main é static)
+    }
+}</pre></div>
+
+  <div class="box think"><b class="t">Pare e pense</b>
+    <p>Por que <code class="i">GerenciadorClientes</code> <b>não</b> é static? (Resposta: porque ele guarda <b>dados</b> — o dicionário de clientes. Quem guarda estado precisa ser um objeto criado com <code class="i">new</code>. Já o <code class="i">CpfHelper</code> só faz contas com o que recebe: não guarda nada.)</p></div>
+
+  <div class="quiz" data-a="1">
+    <p class="q">Qual destas linhas é a forma correta de usar o <code>CpfHelper</code>?</p>
+    <button>CpfHelper h = new CpfHelper(); h.Sanitizar("123");</button><button>CpfHelper.Sanitizar("123");</button><button>static CpfHelper.Sanitizar("123");</button>
+    <p class="exp">Classe static não vira objeto: chamamos <b>pelo nome da classe</b>, direto.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 4 (readonly) ======================= -->
+<section class="cap" id="c4">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c7)">4</div><h2><code style="font-size:.8em">readonly</code> — travando a etiqueta</h2></div>
+  <p class="lead">Uma palavrinha, uma ideia só. Vamos com calma, com uma imagem na cabeça — e com bastante carinho, porque ela confunde todo mundo no começo.</p>
+
+  <h3>Primeiro: uma variável é uma etiqueta</h3>
+  <p>Quando você escreve <code class="i">_tabelaClientes</code>, isso <b>não é</b> a tabela em si. É uma <b>etiqueta</b> que aponta para uma <b>caixa</b> (o objeto, guardado na memória):</p>
+  <div class="mem">
+    <div class="bx"><small>etiqueta (a variável)</small>_tabelaClientes</div>
+    <span class="arrow">➜ aponta para ➜</span>
+    <div class="bx">📦<small>caixa (o objeto Dictionary)</small>Ana · Beto · Carla …</div>
+  </div>
+
+  <h3>O que o <code class="i">readonly</code> faz</h3>
+  <div class="two">
+    <div class="card o"><h4>🔒 TRAVA a etiqueta</h4><p>Depois de colada, você <b>não pode</b> descolar a etiqueta e colar em <b>outra caixa</b>. Ou seja, <b>não há como colocar um novo dicionário</b> nessa variável.</p><p><code class="i">_tabelaClientes = new Dictionary&lt;...&gt;();</code> ❌</p></div>
+    <div class="card t"><h4>🔓 NÃO trava a caixa</h4><p>Você <b>pode</b> continuar colocando e tirando coisas <b>de dentro</b> da caixa.</p><p><code class="i">_tabelaClientes.Add(cpf, cliente);</code> ✅</p></div>
+  </div>
+
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System.Collections.Generic;
+
+public class Exemplo
+{
+    private «1|readonly» List<string> _nomes = new List<string>();
+    private readonly int _limite;
+
+    public Exemplo()
+    {
+        «2|_limite = 10;»
+    }
+
+    public void Mexer()
+    {
+        «3|_nomes.Add("Ana");»
+        «4|_nomes = new List<string>();»
+        «5|_limite = 20;»
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>readonly</b> — cola a etiqueta. Aqui o valor já é dado <b>na própria linha da declaração</b>: permitido.</li>
+      <li data-k="2"><b>no construtor</b> — o <b>segundo</b> lugar onde é permitido dar valor a um campo readonly. O campo <code class="i">_limite</code> nasceu <b>sem valor</b>, e é aqui que ele recebe o primeiro. Quando o construtor termina, a etiqueta <b>trava de vez</b>. (Curiosidade: se ele já tivesse valor na declaração, o construtor ainda poderia trocá-lo. O que vale é a fronteira do construtor, e não o fato de ter nascido com valor ou não.)</li>
+      <li data-k="3"><b>_nomes.Add(...)</b> — ✅ compila! Estamos mexendo <b>dentro da caixa</b>, não trocando a etiqueta.</li>
+      <li data-k="4"><b>_nomes = new List...</b> — ❌ <b>erro CS0191</b>: tentamos colar a etiqueta em <b>outra caixa</b>.</li>
+      <li data-k="5"><b>_limite = 20;</b> — ❌ <b>erro CS0191</b>: fora do construtor e fora da declaração, nenhum readonly pode receber valor.</li>
+    </ol>
+  </figure>
+
+  <table>
+    <tr><th>Onde posso dar valor a um campo <code>readonly</code>?</th><th>Pode?</th></tr>
+    <tr><td>Na própria linha da declaração (<code>= new ...</code>)</td><td>✅ Sim</td></tr>
+    <tr><td>Dentro do <b>construtor</b> da classe</td><td>✅ Sim</td></tr>
+    <tr><td>Em qualquer outro método</td><td>❌ Não (erro CS0191)</td></tr>
+  </table>
+
+  <h4 style="margin:22px 0 4px">O construtor pode atribuir (e até atribuir de novo)</h4>
+  <p>Dentro do <b>construtor</b>, um campo <code class="i">readonly</code> pode receber valor <b>quantas vezes você quiser</b>, mesmo que já tenha nascido com valor na declaração. A trava só vale <b>depois que o construtor termina</b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">public class Exemplo
+{
+    private readonly int _limite = «1|5»;
+
+    public Exemplo()
+    {
+        «2|_limite = 10;»    // ✅ compila
+        «3|_limite = 20;»    // ✅ compila de novo
+    «4|}»
+
+    public void Mudar()
+    {
+        «5|_limite = 30;»    // ❌ erro CS0191
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>= 5</b> — o campo já nasceu com valor na declaração.</li>
+      <li data-k="2"><b>_limite = 10;</b> — dentro do construtor ainda é permitido trocar o valor.</li>
+      <li data-k="3"><b>_limite = 20;</b> — pode atribuir de novo, ainda estamos no construtor.</li>
+      <li data-k="4"><b>}</b> — o construtor termina aqui. <b>A etiqueta trava.</b></li>
+      <li data-k="5"><b>_limite = 30;</b> — fora do construtor: ❌ <b>erro CS0191</b>.</li>
+    </ol>
+  </figure>
+  <div class="box tip"><b class="t">Duas observações</b>
+    <p><b>1)</b> Na prática ninguém atribui duas vezes no construtor, porque não faz sentido. O exemplo serve para você entender <b>onde fica a fronteira</b>: o que vale é “dentro ou fora do construtor”.</p>
+    <p><b>2)</b> Só o construtor da <b>própria classe que declarou o campo</b> pode atribuir. O construtor de uma classe filha, por exemplo, <b>não pode</b> (erro CS0191).</p>
+  </div>
+
+  <div class="box warn"><b class="t">Cuidado: readonly NÃO significa “imutável”!</b>
+    <p>Só a <b>etiqueta</b> é travada. O <b>conteúdo</b> da lista ou do dicionário continua mudando livremente: dá para <code class="i">Add</code>, <code class="i">Remove</code>, limpar tudo...</p>
+    <p>Então o <code class="i">readonly</code> <b>não impede</b> que os dados mudem. Ele só impede que a <b>variável</b> passe a apontar para <b>outra caixa</b>.</p></div>
+
+  <h3>Por que usamos readonly no projeto?</h3>
+  <table>
+    <tr><th>Campo</th><th>Por que readonly?</th></tr>
+    <tr><td><code>_tabelaClientes</code></td><td>Ninguém pode “jogar fora” a tabela e trocar por uma vazia no meio do programa.</td></tr>
+    <tr><td><code>_caminhoArquivoJson</code></td><td>O arquivo é sempre o mesmo. Evita salvar sem querer em outro lugar.</td></tr>
+    <tr><td><code>SmtpServer</code> (no ServicoEmail)</td><td>O servidor do Gmail é sempre o mesmo. Ninguém deve trocá-lo no meio do programa.</td></tr>
+  </table>
+
+  <div class="box py"><b class="t">Ponte Python</b>
+    <p>Python não tem nada parecido de verdade: só a <i>convenção</i> de escrever <code class="i">NOME_EM_MAIUSCULAS</code> e “prometer” não mudar. Em C# <b>o compilador impede</b>.</p></div>
+
+  <div class="quiz" data-a="0">
+    <p class="q">Com <code>private readonly List&lt;string&gt; _nomes = new List&lt;string&gt;();</code>, qual linha, dentro de outro método, <b>compila</b>?</p>
+    <button>_nomes.Add("Ana");</button><button>_nomes = new List&lt;string&gt;();</button><button>_nomes = null;</button>
+    <p class="exp">Só o <code class="i">Add</code> compila: mexe <b>dentro</b> da caixa. As outras duas tentam <b>trocar a etiqueta</b> (erro CS0191).</p>
+  </div>
+  <div class="quiz" data-a="2">
+    <p class="q">Em quais lugares um campo <code>readonly</code> pode receber valor?</p>
+    <button>Em qualquer método da classe</button><button>Só em métodos static</button><button>Na declaração ou no construtor</button>
+    <p class="exp">Só na <b>declaração</b> ou no <b>construtor</b>. Em qualquer outro lugar: erro CS0191.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 5 (herança x interface x polimorfismo) ======================= -->
+<section class="cap" id="c5">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c5)">5</div><h2>Herança, interface, composição e polimorfismo</h2></div>
+  <p class="lead">Quatro palavras que se misturam. Vamos separar: <b>quando usar cada uma</b>, <b>como o programa escolhe qual método rodar</b> e <b>como tipar</b> as variáveis do jeito profissional.</p>
+
+  <h3>Três relações diferentes</h3>
+  <div class="two">
+    <div class="card o"><h4>🧬 Herança = “É UM”</h4><p>Um <code class="i">ClienteRecord</code> <b>é uma</b> <code class="i">PessoaRecord</code>.</p><p>O filho <b>herda estado e código</b> do pai (Nome, CPF, métodos...). Só pode ter <b>1 pai</b>.</p><p><code class="i">: PessoaRecord</code></p></div>
+    <div class="card t"><h4>📜 Interface = “SABE FAZER”</h4><p>Um <code class="i">ClienteRecord</code> <b>sabe ser notificado</b>.</p><p>É um <b>contrato</b> de comportamento: <b>sem dados, sem código</b>, só “o que precisa existir”. Pode assinar <b>vários</b> contratos.</p><p><code class="i">, INotificavel</code></p></div>
+  </div>
+
+  <div class="card p" style="margin-bottom:12px"><h4>🧩 Composição = “TEM UM”</h4>
+    <p>Um <code class="i">GerenciadorClientes</code> <b>tem um</b> <code class="i">Dictionary</code> de clientes.</p>
+    <p>A classe <b>guarda outro objeto em um campo</b> e usa os métodos dele. Não herda nada, <b>só usa</b>. Pode ter quantos quiser.</p>
+    <p><code class="i">private readonly Dictionary&lt;string, ClienteRecord&gt; _tabelaClientes</code></p></div>
+
+  <h3>Quando usar cada uma?</h3>
+  <table>
+    <tr><th style="width:34%">Pergunta</th><th>Se a resposta é “sim”…</th></tr>
+    <tr><td>As classes <b>compartilham dados e código</b>, e dá para dizer “X <b>é um</b> Y”?</td><td>👉 <b>Herança</b>. Ex.: Cliente e Fornecedor <b>são</b> Pessoas (todos têm nome, CPF, e-mail).</td></tr>
+    <tr><td>Coisas <b>sem parentesco</b> precisam <b>saber fazer a mesma ação</b>?</td><td>👉 <b>Interface</b>. Ex.: um Cliente, um Fornecedor e até um <i>Pedido</i> podem ser “notificáveis”. Pedido <b>não é</b> uma Pessoa!</td></tr>
+    <tr><td>Uma classe só precisa <b>usar</b> outra, sem ser um tipo dela?</td><td>👉 <b>Composição</b>. Ex.: o <code>GerenciadorClientes</code> <b>tem</b> um <code>Dictionary</code> e <b>guarda</b> <code>ClienteRecord</code>s. Ele não “é” nenhum dos dois.</td></tr>
+    <tr><td>Quero <b>proibir</b> criar o molde sozinho?</td><td>👉 <b>abstract</b> (ninguém cria “uma pessoa genérica”).</td></tr>
+    <tr><td>Preciso herdar de <b>duas</b> coisas?</td><td>👉 Só dá com <b>interface</b> (C# permite <b>1 classe-pai</b>, mas várias interfaces). <i>Este é um conceito mais avançado e não vamos abordá-lo no semestre.</i></td></tr>
+  </table>
+  <table>
+    <tr><th></th><th><code>abstract record/class</code></th><th><code>interface</code></th></tr>
+    <tr><td>Pode ter dados (propriedades/campos)?</td><td>✅ Sim</td><td>❌ Não</td></tr>
+    <tr><td>Pode ter métodos com código pronto?</td><td>✅ Sim</td><td>Só contrato (a classe implementa o código)</td></tr>
+    <tr><td>Quantas posso herdar/assinar?</td><td>1</td><td>Quantas quiser</td></tr>
+    <tr><td>Relação</td><td>“é um”</td><td>“sabe fazer”</td></tr>
+  </table>
+  <div class="box tip"><b class="t"><code class="i">abstract class</code> e <code class="i">abstract record</code> são o mesmo conceito</b>
+    <p>O <code class="i">abstract</code> funciona <b>igual</b> nos dois: o tipo serve de <b>molde</b> e <b>não pode ser instanciado</b>. Escrever <code class="i">new PessoaRecord(...)</code> dá erro de compilação (<b>CS0144</b>). Só criamos objetos das <b>filhas</b>, como o <code class="i">ClienteRecord</code>.</p>
+    <p>A diferença está em ser <code class="i">class</code> ou <code class="i">record</code> (o record é feito para guardar dados), e não no <code class="i">abstract</code>. O que o record ganha de brinde:</p>
+    <ul>
+      <li><b>Igualdade por valor:</b> dois records com os mesmos valores são iguais (<code class="i">==</code>). Numa <code class="i">class</code> comum, a comparação pergunta se é o <b>mesmo objeto</b>.</li>
+      <li><b>ToString pronto:</b> ao imprimir, ele mostra os valores das propriedades.</li>
+      <li><b>Pode ser fixo:</b> com <code class="i">init</code>, os valores só são dados na criação e depois <b>travam</b>, como no nosso projeto. Mas o record <b>não é fixo por obrigação</b>: se você escrever <code class="i">{ get; set; }</code>, ele continua alterável.</li>
+      <li><b>Não é mais “leve”:</b> um record é um tipo de referência, como qualquer <code class="i">class</code>. A vantagem é o <b>conforto</b> de escrever menos código, não gastar menos memória.</li>
+    </ul>
+  </div>
+
+  <div class="box tip"><b class="t">Dúvida? Faça a pergunta mágica</b>
+    <p>Complete: “<b>Um Cliente ___ uma Pessoa</b>” → <i>é</i> (herança). “<b>Um Cliente ___ ser notificado</b>” → <i>pode / sabe</i> (interface). “<b>Um Gerenciador ___ uma tabela de clientes</b>” → <i>tem</i> (composição).</p>
+    <p>Na dúvida entre herança e composição, prefira a <b>composição</b>: só use herança quando o “é um” for verdadeiro de verdade.</p></div>
+
+  <h3>Composição: “tem um”</h3>
+  <p>Já usamos composição sem dar nome. Veja o <code class="i">GerenciadorClientes</code>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">using System.Collections.Generic;
+
+public class GerenciadorClientes
+{
+    private readonly «1|Dictionary<string, ClienteRecord>» «2|_tabelaClientes» =
+        new Dictionary<string, ClienteRecord>();
+
+    public bool Adicionar(ClienteRecord cliente)
+    {
+        «3|_tabelaClientes.Add(cliente.CpfRaw, cliente);»
+        return true;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>Dictionary&lt;string, ClienteRecord&gt;</b> — o tipo do objeto que o gerenciador <b>tem</b>. O gerenciador <b>não é</b> um dicionário.</li>
+      <li data-k="2"><b>_tabelaClientes</b> — o campo onde o gerenciador guarda esse objeto.</li>
+      <li data-k="3"><b>.Add(...)</b> — o gerenciador <b>usa</b> o dicionário: pede a ele que faça o trabalho de guardar.</li>
+    </ol>
+  </figure>
+  <p><i>(Versão resumida: o método real tem mais passos, como verificar CPF duplicado e salvar em JSON.)</i></p>
+  <h4 style="margin:18px 0 4px">Por que não herdar do Dictionary?</h4>
+  <p>Daria para escrever <code class="i">class GerenciadorClientes : Dictionary&lt;string, ClienteRecord&gt;</code>. Mas seria uma má ideia:</p>
+  <table>
+    <tr><th></th><th>Herança (<code>: Dictionary</code>)</th><th>Composição (campo <code>_tabelaClientes</code>)</th></tr>
+    <tr><td><b>Faz sentido dizer “é um”?</b></td><td>❌ Um gerenciador <b>não é</b> um dicionário</td><td>✅ Ele <b>tem</b> um dicionário</td></tr>
+    <tr><td><b>O que os outros enxergam?</b></td><td>Tudo do Dictionary: <code>Clear()</code>, <code>Remove()</code>... qualquer um mexe na tabela sem passar pelas nossas regras</td><td>Só os métodos que <b>nós</b> escolhemos mostrar: <code>Adicionar</code>, <code>Deletar</code>...</td></tr>
+    <tr><td><b>Dá para trocar depois?</b></td><td>Difícil: está preso ao Dictionary</td><td>Fácil: mudamos só o campo por dentro</td></tr>
+  </table>
+  <div class="box tip"><b class="t">Regra de bolso</b><p>Se você consegue dizer “X <b>é um</b> Y”, pense em <b>herança</b>. Se só consegue dizer “X <b>tem um</b> Y” ou “X <b>usa</b> Y”, use <b>composição</b>.</p></div>
+
+  <h4 style="margin:22px 0 4px">Composição × agregação: os dois são “tem um”</h4>
+  <p>No UML (que vocês provavelmente estão vendo ou verão no projeto de bloco), o “tem um” se divide em dois, e a diferença está em <b>quem cria a parte</b> e <b>quem manda na vida dela</b>.</p>
+  <p>Primeiro, dois nomes que valem para <b>os dois casos</b>: o <b>Todo</b> é a <b>classe maior</b>, que <b>usa</b> a outra. A <b>Parte</b> é a classe usada, que o Todo carrega dentro de si.</p>
+  <table>
+    <tr><th>Todo (classe maior)</th><th>Parte (classe usada)</th><th>Relação</th></tr>
+    <tr><td><code>GerenciadorClientes</code></td><td><code>ClienteRecord</code></td><td><b>Agregação</b> (o cliente é criado fora)</td></tr>
+    <tr><td><code>GerenciadorClientes</code></td><td><code>Dictionary</code></td><td><b>Composição</b> (o dicionário é criado dentro)</td></tr>
+  </table>
+  <p>Veja o mesmo <code class="i">Adicionar</code> escrito de dois jeitos, com o <code class="i">GerenciadorClientes</code> como <b>Todo</b> e o <code class="i">ClienteRecord</code> como <b>Parte</b>:</p>
+
+  <p><b>1) Agregação</b> — o cliente é criado <b>fora</b> e só é <b>entregue</b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">public bool Adicionar(«1|ClienteRecord cliente»)
+{
+    «2|_tabelaClientes.Add(cliente.CpfRaw, cliente);»
+    return true;
+}
+
+// Quem chama (no Program):
+ClienteRecord novoCliente = «3|new ClienteRecord(nome, "", cpf, "")»;
+gerenciador.Adicionar(novoCliente);</script>
+    <ol class="legend">
+      <li data-k="1"><b>ClienteRecord cliente</b> — o cliente <b>chega pronto</b>, vindo de fora.</li>
+      <li data-k="2"><b>.Add(...)</b> — o gerenciador só <b>guarda</b> o que recebeu.</li>
+      <li data-k="3"><b>new ClienteRecord(...)</b> — quem criou o cliente foi o <code class="i">Program</code>. O cliente <b>existe por conta própria</b>: se o gerenciador sumisse, ele continuaria existindo.</li>
+    </ol>
+  </figure>
+  <p><b>2) Composição</b> — o gerenciador <b>cria</b> o cliente por dentro, a partir de dados soltos:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">public bool Adicionar(«1|string nome, string cpf»)
+{
+    ClienteRecord cliente = «2|new ClienteRecord(nome, "", cpf, "")»;
+    «3|_tabelaClientes.Add(cliente.CpfRaw, cliente);»
+    return true;
+}
+
+// Quem chama (no Program):
+gerenciador.Adicionar(nome, cpf);   // só entrega os dados</script>
+    <ol class="legend">
+      <li data-k="1"><b>string nome, string cpf</b> — chegam só os <b>dados soltos</b>, e não o objeto pronto.</li>
+      <li data-k="2"><b>new ClienteRecord(...)</b> — o <b>gerenciador monta</b> o cliente dentro dele. A parte <b>nasce com o todo</b>.</li>
+      <li data-k="3"><b>.Add(...)</b> — o cliente passa a viver <b>dentro</b> do gerenciador, que manda na vida dele.</li>
+    </ol>
+  </figure>
+  <table>
+    <tr><th></th><th>Agregação</th><th>Composição</th></tr>
+    <tr><td><b>Quem cria a parte?</b></td><td>Alguém de <b>fora</b>, que entrega pronta</td><td>O <b>próprio todo</b>, por dentro</td></tr>
+    <tr><td><b>A parte existe sem o todo?</b></td><td>✅ Sim</td><td>❌ Não: nasce e morre com ele</td></tr>
+    <tr><td><b>No Adicionar</b></td><td><code>Adicionar(ClienteRecord cliente)</code></td><td><code>Adicionar(string nome, string cpf)</code></td></tr>
+  </table>
+  <div class="box ok"><b class="t">No nosso projeto, fazemos agregação</b><p>O <code class="i">Program</code> cria o <code class="i">ClienteRecord</code> (depois de validar nome e CPF) e <b>entrega pronto</b> ao <code class="i">Adicionar</code>. Por isso o nosso <code class="i">GerenciadorClientes</code> <b>agrega</b> clientes. Já o <code class="i">Dictionary</code> que ele cria por dentro é composição.</p></div>
+
+  <h3>Polimorfismo: “muitas formas”</h3>
+  <p>É poder escrever <b>o mesmo nome de método</b> e ter <b>comportamentos diferentes</b>. A grande pergunta é: <b>quem decide qual versão roda, e quando?</b></p>
+  <table>
+    <tr><th></th><th>🔧 Estático (compilação)</th><th>⚡ Dinâmico (execução)</th></tr>
+    <tr><td><b>Como se faz</b></td><td><b>Sobrecarga</b> (overload): mesmo nome, parâmetros diferentes</td><td><b>virtual/override</b> (herança) ou <b>interface</b></td></tr>
+    <tr><td><b>Quem decide</b></td><td>O <b>compilador</b>, <b>antes</b> de rodar: escolhe a versão pelos <b>parâmetros</b> e depois confere se o <b>retorno</b> combina com o uso</td><td>O <b>programa</b>, <b>na hora</b> de rodar</td></tr>
+    <tr><td><b>Também chamado</b></td><td>Early binding</td><td>Late binding</td></tr>
+  </table>
+
+  <h4 style="margin:22px 0 4px">🔧 Estático: sobrecarga</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">public static int    «1|Somar»(int a, int b)       { return a + b; }
+public static double «1|Somar»(double a, double b) { return a + b; }
+
+int    r1 = Somar(«2|2, 3»);
+double r2 = Somar(«3|2.5, 3.5»);</script>
+    <ol class="legend">
+      <li data-k="1"><b>Somar (duas vezes)</b> — mesmo nome, mas <b>parâmetros diferentes</b> (int×int e double×double). Isso é <b>sobrecarga</b>.</li>
+      <li data-k="2"><b>Somar(2, 3)</b> — os argumentos são <code class="i">int</code>: o <b>compilador</b> já escolhe a versão de <code class="i">int</code>.</li>
+      <li data-k="3"><b>Somar(2.5, 3.5)</b> — são <code class="i">double</code>: o compilador escolhe a outra versão. Se não casar com nenhuma, <b>nem compila</b>.</li>
+    </ol>
+  </figure>
+
+  <div class="box warn"><b class="t">O retorno não conta!</b>
+    <p>O compilador escolhe a versão olhando só os <b>parâmetros</b> (quantidade, tipos e ordem). O <b>tipo de retorno não entra</b> na escolha. Por isso dois métodos com o mesmo nome e os <b>mesmos parâmetros</b>, mudando só o retorno, <b>não compilam</b> (erro <b>CS0111</b>):</p>
+<pre class="term r">public static int    Somar(int a, int b) { return a + b; }
+public static double Somar(int a, int b) { return a + b; }   // ❌ erro CS0111</pre>
+    <p>No exemplo de cima o retorno também muda (<code class="i">int</code> e <code class="i">double</code>), mas é porque os <b>parâmetros</b> mudam: é isso que faz a diferença.</p>
+  </div>
+
+  <h4 style="margin:22px 0 4px">⚡ Dinâmico: herança com <code class="i">virtual</code> e <code class="i">override</code></h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+using System.Collections.Generic;
+
+public abstract record PessoaRecord
+{
+    public string Nome { get; init; } = "";
+    public «1|virtual» string ObterApresentacao() { return "Pessoa: " + Nome; }
+}
+
+public record ClienteRecord : PessoaRecord
+{
+    public «2|override» string ObterApresentacao() { return "Cliente: " + Nome; }
+}
+
+public record FornecedorRecord : PessoaRecord
+{
+    public override string ObterApresentacao() { return "Fornecedor: " + Nome; }
+}
+
+List<PessoaRecord> pessoas = new List<PessoaRecord>();
+pessoas.Add(new ClienteRecord { Nome = "Ana" });
+pessoas.Add(new FornecedorRecord { Nome = "Loja X" });
+
+foreach («3|PessoaRecord x» in pessoas)
+{
+    Console.WriteLine(«4|x.ObterApresentacao()»);
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>virtual</b> — o pai diz: “este método <b>pode ser trocado</b> pelos filhos”.</li>
+      <li data-k="2"><b>override</b> — o filho <b>troca</b> a versão do pai pela dele.</li>
+      <li data-k="3"><b>PessoaRecord x</b> — a variável é do tipo do <b>pai</b>. Ela não sabe se guarda um Cliente ou um Fornecedor.</li>
+      <li data-k="4"><b>x.ObterApresentacao()</b> — <b>só na execução</b> o programa olha o objeto real e chama a versão certa.</li>
+    </ol>
+  </figure>
+<pre class="term"><span class="u">Saída:</span>
+Cliente: Ana
+Fornecedor: Loja X</pre>
+
+  <h4 style="margin:22px 0 4px">⚡ Dinâmico também com <b>interface</b> (o que usamos no projeto)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System.Collections.Generic;
+
+List<«1|INotificavel»> lista = new List<INotificavel>();
+lista.Add(new ClienteRecord { Nome = "Ana" });
+lista.Add(new FornecedorRecord { Nome = "Loja X" });
+
+foreach (INotificavel n in lista)
+{
+    «2|n.EnviarNotificacao("Oi")»;
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>List&lt;INotificavel&gt;</b> — uma lista de “qualquer coisa que assinou o contrato”. Pode misturar Cliente, Fornecedor...</li>
+      <li data-k="2"><b>EnviarNotificacao</b> — cada objeto responde do <b>seu</b> jeito: um manda e-mail, o outro WhatsApp.</li>
+    </ol>
+  </figure>
+<pre class="term"><span class="u">Saída:</span>
+[E-MAIL] Ana: Oi
+[WHATSAPP] Loja X: Oi</pre>
+
+  <h3>Tipe pela abstração (a boa prática)</h3>
+  <p>Regra de ouro para <b>parâmetros, retornos e campos</b>: <b>peça o tipo mais genérico que ainda tenha tudo o que você precisa</b> — a <b>superclasse</b> ou, melhor ainda, a <b>interface</b>. Assim o código aceita qualquer filho, hoje e no futuro, sem mudar.</p>
+  <table>
+    <tr><th style="width:37%">❌ Preso ao concreto</th><th>✅ Pela abstração</th></tr>
+    <tr><td><code>void ExibirTabela(List&lt;ClienteRecord&gt; clientes)</code></td><td><code>void ExibirTabela(IEnumerable&lt;PessoaRecord&gt; pessoas)</code><br>A tabela só usa Nome, CPF, e-mail: tudo isso já existe em <code>PessoaRecord</code>.</td></tr>
+    <tr><td><code>void EnviarParaTodos(List&lt;ClienteRecord&gt; lista, ...)</code></td><td><code>void EnviarParaTodos(IEnumerable&lt;INotificavel&gt; lista, ...)</code><br>Só precisa de <code>EnviarNotificacao</code>. Amanhã entra o Fornecedor e <b>nada muda</b>.</td></tr>
+  </table>
+  <p><b>Superclasse ou interface?</b> Se o que você precisa é <b>comportamento</b> (“sabe enviar”), prefira a <b>interface</b>. Se precisa dos <b>dados compartilhados</b> (Nome, CPF), use a <b>superclasse</b>.</p>
+
+  <div class="box warn"><b class="t">Mas NÃO é “sempre”: 4 exceções</b>
+    <p><b>1)</b> Precisa de algo <b>só da filha</b> (ex.: <code class="i">DataCadastro</code> do Cliente)? Então o tipo tem que ser a filha. <b>Ou</b> use, dentro do método, o <code class="i">is</code> ou o <code class="i">as</code> para descobrir se o objeto é mesmo da filha (veja o quadro abaixo).<br>
+    <b>2)</b> <b>Deserialize&lt;T&gt;</b> exige tipo <b>concreto</b>: <code class="i">Deserialize&lt;PessoaRecord&gt;</code> dá <code class="i">NotSupportedException</code>, porque ninguém consegue criar um objeto abstract. Por isso o nosso Dictionary guarda <code class="i">ClienteRecord</code>.<br>
+    <b>3)</b> O <code class="i">new</code> sempre cria o tipo <b>concreto</b>: <code class="i">new ClienteRecord(...)</code>. A abstração vale para o <b>tipo da variável/parâmetro</b>.<br>
+    <b>4)</b> Não exagere: se existe <b>uma só</b> implementação e nunca haverá outra, uma interface a mais pode ser complicação à toa.</p></div>
+
+  <h4 style="margin:18px 0 4px">Precisei da filha: <code class="i">is</code> e <code class="i">as</code></h4>
+  <p>O método recebe o tipo do <b>pai</b> (<code class="i">PessoaRecord</code>), mas, <b>dentro dele</b>, você pergunta se o objeto é de fato um <code class="i">ClienteRecord</code>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+
+void MostrarDetalhe(PessoaRecord p)
+{
+    if (p «1|is» ClienteRecord c)
+    {
+        Console.WriteLine(c.DataCadastro);   // só o Cliente tem
+    }
+
+    ClienteRecord outro = p «2|as» ClienteRecord;
+    if («3|outro != null»)
+    {
+        Console.WriteLine(outro.DataCadastro);   // só o Cliente tem
+    }
+
+    // As duas maneiras estão corretas, você pode escolher qual usar.
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>is</b> — pergunta “este objeto é um <code class="i">ClienteRecord</code>?”. Se for, já entrega a variável <code class="i">c</code>, pronta para usar.</li>
+      <li data-k="2"><b>as</b> — tenta tratar o objeto como <code class="i">ClienteRecord</code>. Se não for, <b>não dá erro</b>: devolve <code class="i">null</code>.</li>
+      <li data-k="3"><b>outro != null</b> — por isso conferimos o <code class="i">null</code> antes de usar.</li>
+    </ol>
+  </figure>
+  <p>As duas maneiras estão corretas e você pode escolher qual usar. Eu particularmente acho o <code class="i">is</code> mais elegante: ele já entrega a variável pronta e dispensa conferir o <code class="i">null</code>.</p>
+  <div class="box tip"><b class="t">Use com moderação</b><p>O <code class="i">is</code> e o <code class="i">as</code> resolvem, mas se você precisa deles toda hora, talvez o método devesse receber <b>direto</b> o <code class="i">ClienteRecord</code>.</p></div>
+
+
+  <div class="quiz" data-a="1">
+    <p class="q">Cliente, Fornecedor e Pedido precisam todos ser “notificáveis”. Pedido <b>não é</b> uma Pessoa. O que usar?</p>
+    <button>Fazer Pedido herdar de PessoaRecord</button><button>Uma interface INotificavel assinada pelos três</button><button>Copiar o método nas três classes</button>
+    <p class="exp">Sem relação “é um”, mas com o <b>mesmo comportamento</b>: <b>interface</b>. Herança aqui seria mentira (“um pedido é uma pessoa”?).</p>
+  </div>
+  <div class="quiz" data-a="0">
+    <p class="q">Em <code>PessoaRecord p = new ClienteRecord(...); p.ObterApresentacao();</code> (com <code>virtual/override</code>), qual versão roda?</p>
+    <button>A do ClienteRecord (decidido na execução)</button><button>A do PessoaRecord (decidido pela variável)</button><button>Dá erro de compilação</button>
+    <p class="exp"><b>Dinâmico</b>: o programa olha o <b>objeto real</b> (Cliente) e roda o <code class="i">override</code> dele.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 6 (arquivos e JSON) ======================= -->
+<section class="cap" id="c6">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c6)">6</div><h2>Arquivos e JSON: o grande mapa</h2></div>
+  <p class="lead">O assunto que mais trava. A chave é enxergar que são <b>três mundos</b> diferentes e que <b>cada ferramenta cuida de uma travessia só</b>.</p>
+
+  <h3>Os três mundos</h3>
+  <div class="flow">
+    <div class="st a"><b>Mundo 1 · memória</b>🧩 <b>Objetos C#</b><br>ClienteRecord, Dictionary, List...</div>
+    <div class="st b"><b>Mundo 2 · memória</b>📝 <b>Texto JSON</b><br>uma <code>string</code> comprida</div>
+    <div class="st c"><b>Mundo 3 · disco</b>💾 <b>Arquivo</b><br>usuarios.json</div>
+  </div>
+  <table>
+    <tr><th>Travessia</th><th>Ferramenta</th><th>Pergunta que responde</th></tr>
+    <tr><td>🧩 ➜ 📝 &nbsp;objeto vira texto</td><td><code>JsonSerializer.Serialize(objeto)</code></td><td>“Como escrevo este objeto como texto?”</td></tr>
+    <tr><td>📝 ➜ 🧩 &nbsp;texto vira objeto</td><td><code>JsonSerializer.Deserialize&lt;T&gt;(texto)</code></td><td>“Como reconstruo o objeto a partir do texto?”</td></tr>
+    <tr><td>📝 ➜ 💾 &nbsp;texto vai ao arquivo</td><td><code>File.WriteAllText(caminho, texto)</code> ou <code>StreamWriter</code></td><td>“Como gravo este texto no disco?”</td></tr>
+    <tr><td>💾 ➜ 📝 &nbsp;arquivo vira texto</td><td><code>File.ReadAllText(caminho)</code> ou <code>StreamReader</code></td><td>“Como leio o texto do disco?”</td></tr>
+  </table>
+  <div class="box think"><b class="t">A regra que resolve 90% da confusão</b>
+    <p><code class="i">Serialize</code>/<code class="i">Deserialize</code> <b>não conhecem arquivo nenhum</b>. <code class="i">File</code>/<code class="i">Stream</code> <b>não conhecem JSON nenhum</b>. Cada um cuida da sua travessia e o texto no meio é o “passador de bastão”.</p></div>
+  <div class="flow">
+    <div class="st a"><b>SALVAR</b>① Serialize<br><small>objeto ➜ texto</small></div>
+    <div class="st b"><b>SALVAR</b>② WriteAllText<br><small>texto ➜ arquivo</small></div>
+    <div class="st c"><b>CARREGAR</b>① ReadAllText<br><small>arquivo ➜ texto</small></div>
+    <div class="st d"><b>CARREGAR</b>② Deserialize<br><small>texto ➜ objeto</small></div>
+  </div>
+
+  <h3>Parte A — Arquivo de texto, jeito NORMAL (a classe <code class="i">File</code>)</h3>
+  <p>“Normal” = o programa abre o arquivo, <b>lê ou grava tudo de uma vez</b> e já fecha. Simples e ótimo para arquivos pequenos.</p>
+  <table>
+    <tr><th>Método</th><th>O que faz</th><th>Devolve</th></tr>
+    <tr><td><code>File.Exists(caminho)</code></td><td>Pergunta se o arquivo existe</td><td><code>bool</code></td></tr>
+    <tr><td><code>File.WriteAllText(caminho, texto)</code></td><td>Grava o texto. <b>Cria</b> o arquivo; se já existe, <b>apaga o antigo e substitui</b></td><td>nada (<code>void</code>)</td></tr>
+    <tr><td><code>File.AppendAllText(caminho, texto)</code></td><td>Acrescenta no <b>final</b>, sem apagar o que já tem</td><td>nada</td></tr>
+    <tr><td><code>File.ReadAllText(caminho)</code></td><td>Lê o arquivo <b>inteiro</b> como <b>uma única</b> string</td><td><code>string</code></td></tr>
+    <tr><td><code>File.ReadAllLines(caminho)</code></td><td>Lê tudo e entrega <b>uma string por linha</b></td><td><code>string[]</code></td></tr>
+  </table>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+using System.IO;
+
+string pasta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos");
+if (!Directory.Exists(pasta))
+{
+    Directory.CreateDirectory(pasta);
+}
+string arq = Path.Combine(pasta, "nomes.txt");
+
+«1|File.WriteAllText»(arq, "Ana\nBeto\n");
+«2|File.AppendAllText»(arq, "Carla\n");
+
+string tudo = «3|File.ReadAllText»(arq);
+string[] linhas = «4|File.ReadAllLines»(arq);
+Console.WriteLine(linhas.Length);</script>
+    <ol class="legend">
+      <li data-k="1"><b>WriteAllText</b> — cria o <code class="i">nomes.txt</code> com “Ana” e “Beto”. Se já existisse, o conteúdo antigo seria <b>perdido</b>.</li>
+      <li data-k="2"><b>AppendAllText</b> — acrescenta “Carla” <b>no fim</b>. Nada é apagado.</li>
+      <li data-k="3"><b>ReadAllText</b> — <code class="i">tudo</code> recebe o texto inteiro: <code class="i">"Ana\nBeto\nCarla\n"</code>.</li>
+      <li data-k="4"><b>ReadAllLines</b> — um array com 3 posições. Imprime <b>3</b>.</li>
+    </ol>
+  </figure>
+  <div class="box warn"><b class="t">Cuidado com o WriteAllText</b>
+    <p>Ele <b>substitui</b> o arquivo. Se você quer <b>acrescentar</b> (log, histórico), use <code class="i">AppendAllText</code>. Foi assim que “perdemos” dados no começo: gravamos sem querer por cima.</p></div>
+
+  <h3>Onde o arquivo vai parar? <code class="i">Path.Combine</code></h3>
+  <p><code class="i">Path.Combine(pasta, nome)</code> junta as duas partes com a barra certa do sistema (<code class="i">\</code> no Windows, <code class="i">/</code> no Linux/Mac). E <code class="i">AppDomain.CurrentDomain.BaseDirectory</code> é a <b>pasta onde o programa está rodando</b>:</p>
+<pre class="term w">csharp-livecode-tri1-revisao/
+└── bin/Debug/net10.0/        ← BaseDirectory (aqui roda o programa)
+    └── arquivos/             ← a nossa pasta de dados
+        ├── usuarios.json     ← criado por File.WriteAllText
+        └── historico.txt     ← criado por StreamWriter (append)</pre>
+  <h4 style="margin:18px 0 4px">Não deixe o arquivo solto: use uma pasta</h4>
+  <p>Se você juntar direto com o <code class="i">BaseDirectory</code>, o seu arquivo fica <b>misturado</b> com os arquivos do próprio programa (<code class="i">.dll</code>, <code class="i">.exe</code>...). Prefira uma pasta só para os dados:</p>
+  <table>
+    <tr><th></th><th>Jeito</th></tr>
+    <tr><td>⚠️ <b>Evite</b></td><td><code>Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "nomes.txt")</code></td></tr>
+    <tr><td>✅ <b>Melhor</b></td><td><code>Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos", "nomes.txt")</code></td></tr>
+    <tr><td>✅ <b>Ou</b> (o que fazemos no projeto)</td><td><code>string pasta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos");</code><br><code>string arq = Path.Combine(pasta, "nomes.txt");</code></td></tr>
+  </table>
+  <p>O segundo jeito (com a variável <code class="i">pasta</code>) é o mais legível, e a gente reaproveita a <code class="i">pasta</code> para mais de um arquivo.</p>
+  <div class="box warn"><b class="t">E se a pasta não existir?</b><p>O <code class="i">File.WriteAllText</code> <b>cria o arquivo, mas não cria a pasta</b>. Se a pasta <code class="i">arquivos</code> não existir, dá erro (<code class="i">DirectoryNotFoundException</code>). Por isso perguntamos antes: <code class="i">if (!Directory.Exists(pasta))</code> (&ldquo;se a pasta <b>não</b> existe&rdquo;) e, só nesse caso, chamamos <code class="i">Directory.CreateDirectory(pasta)</code> para criá-la.</p></div>
+
+  <div class="box tip"><b class="t">Dica</b><p>Se você escreve só <code class="i">"usuarios.json"</code> (sem Path.Combine), o arquivo vai para a pasta “de trabalho” do momento, que muda conforme você roda pelo Visual Studio ou pelo terminal. Com <code class="i">BaseDirectory</code> o caminho é sempre o da pasta do programa executável (<code class="i">bin/Debug/net10.0</code>).</p></div>
+
+  <h3>Parte B — STREAMING: linha por linha (<code class="i">StreamWriter</code> e <code class="i">StreamReader</code>)</h3>
+  <div class="two">
+    <div class="card o"><h4>📚 Normal = o livro inteiro</h4><p>Carrega o <b>livro todo</b> na memória de uma vez (<code class="i">ReadAllText</code>). Ótimo para livro pequeno. Com um livro de 5 GB… a memória estoura.</p></div>
+    <div class="card t"><h4>📖 Streaming = página por página</h4><p>Lê <b>uma linha de cada vez</b> e segue. A memória usada é <b>sempre pequena</b>, não importa o tamanho do arquivo.</p></div>
+  </div>
+  <table>
+    <tr><th></th><th>Normal (<code>File.*</code>)</th><th>Streaming (<code>Stream*</code>)</th></tr>
+    <tr><td>Como lê/grava</td><td>Tudo de uma vez</td><td>Uma linha por vez</td></tr>
+    <tr><td>Memória usada</td><td>O arquivo inteiro</td><td>Só a linha atual</td></tr>
+    <tr><td>Código</td><td>1 linha</td><td>Um bloco com <code>using</code> e laço</td></tr>
+    <tr><td>Use quando</td><td>Arquivo pequeno (nosso JSON de clientes)</td><td>Arquivo grande, log, ou processar linha a linha</td></tr>
+  </table>
+
+  <h4 style="margin:20px 0 4px">Gravando em streaming: <code class="i">StreamWriter</code></h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System.IO;
+
+«1|using» («2|StreamWriter escritor = new StreamWriter(arq,») «3|true»)
+{
+    «4|escritor.WriteLine»("Davi");
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>using ( ... ) { }</b> — quando o bloco <b>termina</b>, o arquivo é <b>fechado sozinho</b> (mesmo se der erro). Sem o <code class="i">using</code>, você precisaria chamar o <code class="i">.Close()</code> na mão e, se esquecer, o arquivo pode ficar “preso”.</li>
+      <li data-k="2"><b>StreamWriter</b> — a “caneta” que escreve no arquivo, aberta no caminho <code class="i">arq</code>.</li>
+      <li data-k="3"><b>true</b> = <b>append</b>: escreve no <b>final</b>, preservando o conteúdo. Com <code class="i">false</code> (ou omitido) <b>apaga tudo</b> ao abrir! <b>Cuidado!!!</b></li>
+      <li data-k="4"><b>WriteLine</b> — escreve o texto e pula de linha (igual ao <code class="i">Console.WriteLine</code>, só que para o arquivo).</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:20px 0 4px">Lendo em streaming: <code class="i">StreamReader</code></h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System;
+using System.IO;
+
+using (StreamReader leitor = new StreamReader(arq))
+{
+    string linha = «1|leitor.ReadLine()»;
+
+    «2|while (linha != null)»
+    {
+        Console.WriteLine(linha);
+        «3|linha = leitor.ReadLine();»
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>ReadLine()</b> — lê <b>a próxima linha</b> do arquivo e já avança.</li>
+      <li data-k="2"><b>linha != null</b> — quando o arquivo <b>acaba</b>, <code class="i">ReadLine</code> devolve <code class="i">null</code>. É o sinal de “fim”.</li>
+      <li data-k="3"><b>linha = leitor.ReadLine()</b> — <b>avança</b> para a próxima. Se esquecer essa linha, o laço fica <b>infinito</b>!</li>
+    </ol>
+  </figure>
+<pre class="term"><span class="u">Saída (arquivo com Ana, Beto, Carla, Davi):</span>
+  linha 1: Ana
+  linha 2: Beto
+  linha 3: Carla
+  linha 4: Davi</pre>
+  <div class="box warn"><b class="t">Cada ReadLine() é um “next”: nunca chame duas vezes esperando a mesma linha</b>
+    <p>O <code class="i">leitor.ReadLine()</code> <b>não devolve “a linha atual”</b>: cada chamada <b>lê a próxima linha e avança</b>. Por isso guardamos o resultado na variável <code class="i">linha</code> e usamos <b>ela</b> daí em diante. Veja o que acontece se tentarmos testar e usar chamando de novo:</p>
+<pre class="term"><span class="u">❌ Errado: duas chamadas por volta</span>
+while (leitor.ReadLine() != null)        ← lê a linha 1 só para testar e joga fora
+{
+    Console.WriteLine(leitor.ReadLine());  ← lê a linha 2 e mostra
+}
+
+<span class="u">Saída (arquivo com Ana, Beto, Carla, Davi):</span>
+  Beto
+  Davi</pre>
+    <p>Ana e Carla sumiram: o teste do <code class="i">while</code> “gastou” essas linhas. Em um arquivo com número <b>ímpar</b> de linhas ainda é pior: a última chamada devolve <code class="i">null</code> e o programa imprime uma linha vazia (ou dá erro, se você usar o valor). Guarde sempre em uma variável: <code class="i">string linha = leitor.ReadLine();</code> e use <code class="i">linha</code>.</p></div>
+  <div class="box warn"><b class="t">Os dois erros mais comuns do streaming</b>
+    <p><b>1)</b> Abrir o <code class="i">StreamWriter</code> <b>sem o <code class="i">true</code></b> e apagar o arquivo sem querer. (Sem o append, o arquivo fica só com a última linha gravada.)<br>
+    <b>2)</b> Esquecer de fechar o arquivo. Por isso usamos <code class="i">using</code>.</p></div>
+
+  <h4 style="margin:20px 0 4px">🧪 Experimento: sinta a diferença com um arquivo pesado <small style="font-weight:normal;color:#64748b">(Não é obrigatório fazer, fique à vontade)</small></h4>
+  <p>Com arquivo pequeno os dois modos parecem iguais. Para <b>ver</b> a diferença, vamos criar um arquivo enorme com um script em Python (a sua velha amiga!):</p>
+  <ol>
+    <li>Baixe o <a href="https://github.com/turms-infnet/csharp-livecode-tri1-revisao/blob/main/gerador_arquivo_pesado.py" target="_blank" rel="noopener">gerador_arquivo_pesado.py</a> (está na raiz do repositório).</li>
+    <li>Rode <code class="i">python gerador_arquivo_pesado.py</code>, digite uma quantidade grande de linhas (sugestão: <b>10000000</b>) e aperte ENTER para aceitar o nome padrão <code class="i">dados_aleatorios.txt</code>. Aguarde o arquivo ser gerado e veja se o <b>tamanho</b> está interessante (clique com o botão direito no arquivo ➜ Propriedades). Se não estiver, repita o processo com mais linhas.</li>
+    <li>Abra o <b>Gerenciador de Tarefas</b> (<code class="i">Ctrl + Shift + Esc</code>) na aba <b>Desempenho</b> ou <b>Processos</b>.</li>
+    <li>Copie o arquivo gerado para a pasta <code class="i">bin/Debug/net10.0/arquivos</code> do seu projeto, rode o código abaixo, uma parte de cada vez (comente a outra), e observe a <b>memória</b> do programa.</li>
+  </ol>
+  <figure class="anat">
+<script type="text/x-code" data-file="Experimento.cs">using System;
+using System.IO;
+
+string pasta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos");
+string arq = Path.Combine(pasta, "dados_aleatorios.txt");
+// Não esqueça de copiar o arquivo gerado para o caminho bin/Debug/net10.0/arquivos do seu projeto
+
+Console.WriteLine("Aperte ENTER para começar...");
+Console.ReadLine();
+
+// ---- Parte 1: NORMAL ---- Para rodar esse comente a parte 2
+string[] todas = «1|File.ReadAllLines»(arq);
+Console.WriteLine("Linhas: " + todas.Length);
+
+// ---- Parte 2: STREAMING ---- Para rodar esse comente a parte 1
+int total = 0;
+using (StreamReader leitor = new StreamReader(arq))
+{
+    string linha = «2|leitor.ReadLine()»;
+    while (linha != null)
+    {
+        total++;
+        linha = leitor.ReadLine();
+    }
+}
+Console.WriteLine("Linhas: " + total);
+
+Console.ReadLine();</script>
+    <ol class="legend">
+      <li data-k="1"><b>File.ReadAllLines</b> — modo <b>normal</b>: carrega <b>todas</b> as linhas na memória de uma vez. Veja a memória do programa <b>subir</b> até o tamanho do arquivo (ou mais).</li>
+      <li data-k="2"><b>ReadLine()</b> — modo <b>streaming</b>: uma linha de cada vez. A memória fica <b>baixa e estável</b>, não importa se o arquivo tem 1 MB ou 10 GB.</li>
+    </ol>
+  </figure>
+  <div class="box warn"><b class="t">Cuidado com o seu computador</b><p>Um arquivo com 10 milhões de linhas tem cerca de <b>700 MB</b> e o modo normal pode usar vários GB de memória. Se o seu computador tiver pouca RAM, comece com <b>2000000</b> e aumente aos poucos. Depois do teste, <b>apague o arquivo gerado</b>.</p></div>
+  <div class="box tip"><b class="t">O que você deve notar</b><p>A grande diferença está na <b>memória (RAM)</b>: o modo normal sobe muito, enquanto o streaming usa em média só <b>1 a 2%</b> da RAM do computador. Já a <b>CPU</b> é o contrário: o streaming costuma gastar <b>um pouco mais</b>, porque faz muitas leituras pequenas, mas nada absurdo. <b>O custo compensa</b>: trocamos um pouco de CPU por uma economia enorme de memória. Esse é o motivo de logs e arquivos grandes serem sempre lidos em streaming.</p></div>
+
+  <h3>Parte C — JSON: serializar e desserializar</h3>
+  <p><b>JSON é só texto</b> no formato de dicionários e listas — se você sabe Python, <b>já conhece</b>: <code class="i">{ }</code> é um dicionário, <code class="i">[ ]</code> é uma lista.</p>
+
+  <h4 style="margin:18px 0 4px">Os 3 formatos que vamos ver</h4>
+  <div class="two">
+    <div class="card o"><h4>🧱 Objeto → <code>{ }</code></h4>
+<pre class="term w" style="margin:6px 0;font-size:13px">{
+  "Nome": "Ana"
+}</pre></div>
+    <div class="card t"><h4>📋 Lista → <code>[ ]</code></h4>
+<pre class="term w" style="margin:6px 0;font-size:13px">[
+  "Ana",
+  "Beto"
+]</pre></div>
+  </div>
+  <div class="card p" style="margin-bottom:12px"><h4>🗂️ Dicionário → <code>{ chave: objeto }</code> (o nosso usuarios.json)</h4>
+<pre class="term w" style="margin:6px 0;font-size:13px">{
+  "123": {
+    "Nome": "Ana"
+  }
+}</pre></div>
+
+  <h4 style="margin:18px 0 4px">Serialize: objeto ➜ texto</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System.Text.Json;
+
+JsonSerializerOptions opcoes = new JsonSerializerOptions();
+«1|opcoes.WriteIndented = true;»
+
+string json = «2|JsonSerializer.Serialize»(«3|_tabelaClientes», opcoes);</script>
+    <ol class="legend">
+      <li data-k="1"><b>WriteIndented = true</b> — texto “bonito” (com quebras e recuos). Sem isso sai tudo em <b>uma linha só</b>: <code class="i">["Ana","Beto"]</code>.</li>
+      <li data-k="2"><b>Serialize</b> — recebe um objeto e devolve <b>uma string</b>. <b>Não grava nada em disco!</b></li>
+      <li data-k="3"><b>o objeto</b> — pode ser um objeto, uma lista ou um dicionário: ele descobre sozinho.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:18px 0 4px">Deserialize: texto ➜ objeto</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Exemplo.cs">using System.Collections.Generic;
+using System.Text.Json;
+
+Dictionary<string, ClienteRecord> dados =
+    JsonSerializer.Deserialize«1|<Dictionary<string, ClienteRecord>>»(«2|json»);</script>
+    <ol class="legend">
+      <li data-k="1"><b>&lt;Dictionary&lt;string, ClienteRecord&gt;&gt;</b> — você <b>precisa dizer</b> o tipo que quer de volta. O texto não sabe qual classe é. Tem que ser um tipo <b>concreto</b> (nada de abstract!).</li>
+      <li data-k="2"><b>json</b> — a <b>string</b> com o texto (que veio de <code class="i">File.ReadAllText</code>).</li>
+    </ol>
+  </figure>
+
+  <div class="box ok"><b class="t">O que o Deserialize precisa para funcionar</b>
+    <p>Pense que o texto JSON é uma <b>ficha de cadastro</b> e o <code class="i">Deserialize</code> é quem <b>monta o objeto</b> a partir dela. Ele faz isso em 3 passos, e cada passo exige uma coisa do nosso código:</p>
+    <table>
+      <tr><th>O que ele faz</th><th>O que ele precisa</th><th>No nosso código</th></tr>
+      <tr><td>① Cria um objeto <b>em branco</b></td><td>Um <b>construtor sem parâmetros</b>: ele não sabe quais dados passar, então chama o vazio</td><td><code>public ClienteRecord() : base() { }</code></td></tr>
+      <tr><td>② <b>Preenche</b> cada campo, procurando pelo nome</td><td>Propriedades <b>públicas</b> com <code>init</code> (ou <code>set</code>): sem isso ele não consegue escrever o valor</td><td><code>public string Nome { get; init; }</code></td></tr>
+      <tr><td>③ Precisa saber <b>qual tipo</b> criar</td><td>Um tipo <b>concreto</b>: não dá para criar um objeto de molde <code>abstract</code></td><td><code>Deserialize&lt;ClienteRecord&gt;</code> é concreto e deve ser usado, e não <code>PessoaRecord</code>, pois é <code>abstract</code></td></tr>
+    </table>
+    <p><b>E o inverso?</b> Ao <b>gravar</b> (<code class="i">Serialize</code>), o JSON leva <b>toda propriedade pública com <code class="i">get</code></b>. Se o CPF formatado fosse uma propriedade, ele seria gravado <b>duas vezes</b> (puro e formatado). Por isso ele é um <b>método</b>, <code class="i">ObterCpfFormatado()</code>: método não entra no JSON.</p></div>
+
+  <h3>Juntando tudo: 3 jeitos de gravar o <b>mesmo</b> JSON</h3>
+  <table>
+    <tr><th>Jeito</th><th>Código</th><th>Quando</th></tr>
+    <tr><td>① Normal (usamos no projeto)</td><td><code>File.WriteAllText(caminho, json);</code></td><td>Arquivo pequeno. Mais simples.</td></tr>
+    <tr><td>② Streaming</td><td><code>using (StreamWriter w = new StreamWriter(caminho)) { w.Write(json); }</code></td><td>Mesmo resultado; útil quando você já trabalha com stream.</td></tr>
+    <tr><td>③ Direto no stream</td><td><code>JsonSerializer.Serialize(stream, objeto)</code></td><td>Existe, para dados enormes. Não veremos agora.</td></tr>
+  </table>
+
+  <h3>Quando dá erro (e o que fazer)</h3>
+  <table>
+    <tr><th>Erro</th><th>Causa</th><th>Solução</th></tr>
+    <tr><td><code>FileNotFoundException</code></td><td>Leu um arquivo que não existe</td><td>Cheque <code>File.Exists</code> antes</td></tr>
+    <tr><td><code>JsonException</code></td><td>JSON malformado (vírgula faltando, aspas...)</td><td><code>try/catch</code> e avisar o usuário</td></tr>
+    <tr><td><code>NotSupportedException</code></td><td><code>Deserialize</code> para tipo <b>abstract</b></td><td>Use o tipo concreto (<code>ClienteRecord</code>)</td></tr>
+    <tr><td>Dados “sumiram”</td><td><code>WriteAllText</code> ou <code>StreamWriter</code> sem append sobrescreveu</td><td>Use <code>AppendAllText</code> e, no <code>StreamWriter</code>, use <code>true</code> no <code>append</code></td></tr>
+    <tr><td>Não acho o arquivo</td><td>Procurou na pasta errada</td><td>Olhe em <code>bin/Debug/net10.0/</code></td></tr>
+  </table>
+
+  <div class="quiz" data-a="2">
+    <p class="q">Qual método <b>transforma um objeto em texto JSON</b> (sem mexer em arquivo)?</p>
+    <button>File.WriteAllText</button><button>StreamWriter.WriteLine</button><button>JsonSerializer.Serialize</button>
+    <p class="exp"><b>Serialize</b> faz objeto ➜ texto. <code class="i">File.WriteAllText</code> pega esse texto e o <b>grava no disco</b> — são duas etapas.</p>
+  </div>
+  <div class="quiz" data-a="1">
+    <p class="q">Você quer registrar uma linha por operação em um arquivo de histórico, <b>sem apagar as anteriores</b>. O que usar?</p>
+    <button>File.WriteAllText(caminho, linha)</button><button>new StreamWriter(caminho, true) + WriteLine</button><button>JsonSerializer.Serialize(linha)</button>
+    <p class="exp">O <code class="i">true</code> do StreamWriter é o <b>append</b>: escreve no final. <code class="i">WriteAllText</code> apagaria o histórico a cada operação.</p>
+  </div>
+  <div class="quiz" data-a="0">
+    <p class="q">Para um arquivo de 5 GB de log, qual abordagem <b>não estoura a memória</b>?</p>
+    <button>StreamReader lendo linha por linha</button><button>File.ReadAllText</button><button>File.ReadAllLines</button>
+    <p class="exp">Streaming guarda só a linha atual. <code class="i">ReadAllText</code> e <code class="i">ReadAllLines</code> carregam o arquivo <b>inteiro</b> na memória.</p>
+  </div>
+</section>
+
+<!-- ======================= CAPÍTULO 7 (passo a passo) ======================= -->
+<section class="cap" id="c7">
+  <div class="cap-head"><div class="cap-num">7</div><h2>Passo a passo: construindo o sistema</h2></div>
+  <p class="lead">Oito passos (do 0 ao 7). Em cada um: o que vamos criar, o código com números, e o checkpoint.</p>
+
+  <div class="box warn"><b class="t">É aqui que o sistema começa</b><p>Você chegou ao código. Pulou os capítulos 1 a 6? Tudo bem, mas <b>é fundamental voltar a eles</b> sempre que um termo aqui não fizer sentido (<code class="i">static</code>, <code class="i">readonly</code>, <code class="i">out</code>, herança, JSON...). Use a barra do topo para voltar ao capítulo certo.</p></div>
+
+  <!-- PASSO 0 -->
+  <h3><span class="step-pill">PASSO 0</span> Criar o projeto de console</h3>
+  <p><b>No Visual Studio:</b> <i>Criar um novo projeto</i> ➜ <b>Aplicativo do Console</b> (C#) ➜ <i>Próximo</i> ➜ dê um nome e escolha a pasta ➜ <i>Próximo</i> ➜ Estrutura <b>.NET 10</b> ➜ <i>Criar</i>.</p>
+  <div class="box tip"><b class="t">Na tela “Informações adicionais”</b>
+    <p>Se você <b>marcar</b> “Não use instruções de nível superior”, o VS cria uma <code class="i">class Program</code> com <code class="i">static void Main</code> — exatamente a estrutura que estudamos. Se deixar desmarcado, ele cria só <code class="i">Console.WriteLine("Hello, World!");</code> — sem problema: vamos <b>apagar tudo</b> desse <code class="i">Program.cs</code> e usar o nosso.</p></div>
+  <p><b>Pelo terminal</b> (alternativa):</p>
+<pre class="term"><span class="u">dotnet new console -n csharp-livecode-tri1-revisao</span>   # cria a pasta com um projeto de console
+<span class="u">cd csharp-livecode-tri1-revisao</span>                           # entra na pasta
+<span class="u">dotnet run</span>                                  # compila e executa (mostra "Hello, World!")</pre>
+  <h4 style="margin:18px 0 4px">Ajuste do arquivo <code class="i">.csproj</code> (a “ficha técnica” do projeto)</h4>
+  <p>No Visual Studio, <b>dê duplo clique no nome do projeto</b> no Gerenciador de Soluções para abrir o <code class="i">.csproj</code>. Deixe assim (as duas últimas linhas são as que mudamos):</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="projeto.csproj">&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+  &lt;PropertyGroup&gt;
+    &lt;OutputType&gt;«1|Exe»&lt;/OutputType&gt;
+    &lt;TargetFramework&gt;«2|net10.0»&lt;/TargetFramework&gt;
+    &lt;RootNamespace&gt;CsharpLivecodeTri1Revisao&lt;/RootNamespace&gt;
+    &lt;ImplicitUsings&gt;«3|disable»&lt;/ImplicitUsings&gt;
+    &lt;Nullable&gt;«4|disable»&lt;/Nullable&gt;
+  &lt;/PropertyGroup&gt;
+&lt;/Project&gt;</script>
+    <ol class="legend">
+      <li data-k="1"><b>Exe</b> — é um programa executável de console.</li>
+      <li data-k="2"><b>net10.0</b> — a versão do .NET escolhida na criação.</li>
+      <li data-k="3"><b>ImplicitUsings disable</b> — o VS esconde alguns <code class="i">using</code>. Desligando, <b>você vê</b> de onde vem cada coisa (Console, File, DateTime...).</li>
+      <li data-k="4"><b>Nullable disable</b> — desliga os avisos do <code class="i">?</code> em tipos (<code class="i">string?</code>). Ainda não vimos isso; sem ele o código é o mesmo da aula.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:18px 0 4px">Crie as 4 pastas</h4>
+  <p>No Gerenciador de Soluções: <b>botão direito no projeto</b> ➜ <i>Adicionar</i> ➜ <i>Nova Pasta</i>. Crie estas quatro, com estes nomes:</p>
+<pre class="term"><span class="u">Interfaces</span>   <span class="u">Models</span>   <span class="u">Services</span>   <span class="u">Helpers</span></pre>
+  <div class="box tip"><b class="t">Por que pastas?</b><p>Hoje são 7 arquivos, mas em um projeto de verdade são centenas. Separar por tipo de trabalho (contratos, dados, serviços, ferramentas) ajuda a achar tudo rápido. O <code class="i">Program.cs</code> fica solto na raiz: ele é a porta de entrada.</p></div>
+  <div class="box ok"><b class="t">Checkpoint</b><p>Salve e rode (<b>Ctrl + F5</b>). O console deve abrir e mostrar “Hello, World!” (ou ficar vazio, se você já trocou o Program.cs). As 4 pastas aparecem no Gerenciador de Soluções.</p></div>
+  <label class="chk"><input type="checkbox" data-step="0"> Concluí o Passo 0</label>
+
+  <!-- PASSO 1 -->
+  <h3><span class="step-pill">PASSO 1</span> A interface <code class="i">INotificavel</code></h3>
+  <p>Uma <b>interface</b> é um <b>contrato</b>: diz <i>o que</i> uma classe sabe fazer, sem dizer <i>como</i>. No Visual Studio: botão direito na pasta <b>Interfaces</b> ➜ <i>Adicionar</i> ➜ <i>Novo Item</i> ➜ <i>Interface</i> ➜ <code class="i">INotificavel.cs</code>. Deixe assim:</p>
+  <div class="box warn"><b class="t">Cuidado com o namespace que o Visual Studio escreve sozinho</b>
+    <p>Ao criar um arquivo dentro de uma pasta, o Visual Studio coloca no topo um namespace com o nome da pasta, por exemplo <code class="i">namespace CsharpLivecodeTri1Revisao.Helpers</code>. Neste projeto <b>todos os arquivos usam o mesmo namespace</b>, o do projeto. Em <b>todo arquivo novo</b>, apague o que o VS gerou e use o código do manual inteiro, <b>inclusive a linha do namespace</b> e os <code class="i">using</code> do topo. Se o seu projeto tem outro nome, use o nome dele no lugar de <code class="i">CsharpLivecodeTri1Revisao</code>, igual em todos os arquivos.</p>
+    <p>Se esquecer, o compilador reclama que não encontra uma classe (<code class="i">CS0246</code>), por exemplo o <code class="i">CpfHelper</code> dentro do <code class="i">PessoaRecord</code>. A correção é deixar o namespace igual nos dois arquivos. (Também funcionaria acrescentar <code class="i">using CsharpLivecodeTri1Revisao.Helpers;</code> no arquivo que reclama, mas aqui a regra é um namespace só.)</p></div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Interfaces/INotificavel.cs">«1|namespace» CsharpLivecodeTri1Revisao;
+
+public «2|interface» «3|INotificavel»
+{
+    «4|void» EnviarNotificacao(«5|string mensagem»);
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>namespace</b> — o “sobrenome” do código. Todos os arquivos usam <code class="i">CsharpLivecodeTri1Revisao</code>, então se enxergam, <b>mesmo estando em pastas diferentes</b>. O <code class="i">;</code> no final vale para o arquivo todo.</li>
+      <li data-k="2"><b>interface</b> — em vez de <code class="i">class</code>. Só descreve, não implementa.</li>
+      <li data-k="3"><b>INotificavel</b> — por convenção, interfaces começam com <b>I</b>.</li>
+      <li data-k="4"><b>void</b> — o contrato diz que não devolve nada.</li>
+      <li data-k="5"><b>string mensagem</b> — e que recebe um texto. Repare: <b>sem corpo</b>, termina em <code class="i">;</code>.</li>
+    </ol>
+  </figure>
+  <div class="box ok"><b class="t">Checkpoint</b><p>Compile (<b>Ctrl + Shift + B</b> ou <code class="i">dotnet build</code>). Deve aparecer <b>0 Erro(s)</b>.</p></div>
+  <label class="chk"><input type="checkbox" data-step="1"> Concluí o Passo 1</label>
+
+  <!-- PASSO 2 -->
+  <h3><span class="step-pill">PASSO 2</span> A caixa de ferramentas <code class="i">CpfHelper</code></h3>
+  <p>O usuário pode digitar <code class="i">123.456.789-01</code> ou <code class="i">12345678901</code>. Vamos criar ferramentas para <b>limpar</b>, <b>validar</b> e <b>formatar</b> o CPF. Como são só ferramentas (não guardam dados), a classe é <b>static</b>.</p>
+  <p class="onde">📁 <b>Onde:</b> botão direito na pasta <b>Helpers</b> ➜ <i>Adicionar</i> ➜ <i>Classe</i> ➜ <code class="i">CpfHelper.cs</code>.</p>
+  <div class="box tip"><b class="t">Regra de negócio: o CPF é SEMPRE guardado só com números</b>
+    <p>Uma <b>regra de negócio</b> é uma regra do <i>problema</i> que estamos resolvendo, e não da linguagem C#. Aqui, a regra é: <b>o CPF é sempre tratado sem pontos e sem traço</b>. Duas razões:</p>
+    <ol>
+      <li><b>Salvar.</b> O CPF é a <b>chave</b> do dicionário e do <code class="i">usuarios.json</code>. Se um cliente fosse salvo como <code class="i">"123.456.789-01"</code> e outro como <code class="i">"12345678901"</code>, o sistema acharia que são <b>duas pessoas diferentes</b>, e deixaria cadastrar o mesmo CPF duas vezes.</li>
+      <li><b>Comparar.</b> Na busca (ou ao deletar), o usuário pode digitar com ou sem pontos. Limpamos o que foi digitado e <b>só então</b> comparamos com a chave que já está salva. Sem isso, <code class="i">12345678901</code> não encontraria quem foi salvo como <code class="i">123.456.789-01</code>.</li>
+    </ol>
+    <p>Por ser uma regra do sistema, ela é escrita <b>uma vez só</b>, aqui no <code class="i">CpfHelper</code>, e todo mundo que mexe com CPF passa por ele. Na tela, o CPF só volta a ter pontos na hora de <b>mostrar</b> (formatar).</p>
+  </div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Helpers/CpfHelper.cs">namespace CsharpLivecodeTri1Revisao;
+
+public «1|static class» CpfHelper
+{
+    public static «2|string» Sanitizar(«3|string cpf»)
+    {
+        «4|if (string.IsNullOrWhiteSpace(cpf))
+        {
+            return string.Empty;
+        }»
+
+        string limpo = cpf«5|.Replace(".", "")».Replace("-", "").Replace(" ", "");
+
+        return limpo;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>static class</b> — caixa de ferramentas. Chamamos <code class="i">CpfHelper.Sanitizar(...)</code>, sem <code class="i">new</code>.</li>
+      <li data-k="2"><b>string</b> — tipo de retorno: devolve um texto.</li>
+      <li data-k="3"><b>string cpf</b> — parâmetro normal (uma cópia do texto recebido).</li>
+      <li data-k="4"><b>Guarda (guard clause)</b> — trata o caso ruim <b>logo no começo</b> e sai com <code class="i">return</code>. Sem if aninhado!</li>
+      <li data-k="5"><b>.Replace(".", "")</b> — troca “.” por “nada”, ou seja, remove. Strings são imutáveis: devolve um texto <b>novo</b>.</li>
+    </ol>
+  </figure>
+
+  <p>Agora a validação. Perceba o <b>retorno <code class="i">bool</code></b>, as <b>guardas</b> e um <code class="i">foreach</code> letra por letra:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Helpers/CpfHelper.cs">public static «1|bool» EhValido(string cpfLimpo)
+{
+    if («2|cpfLimpo.Length != 11»)
+    {
+        return false;
+    }
+
+    «3|foreach (char letra in cpfLimpo)»
+    {
+        if («4|!char.IsDigit(letra)»)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>bool</b> — devolve <code class="i">true</code> (válido) ou <code class="i">false</code>.</li>
+      <li data-k="2"><b>Length != 11</b> — <code class="i">Length</code> é o tamanho do texto; <code class="i">!=</code> é “diferente de”.</li>
+      <li data-k="3"><b>foreach (char letra in cpfLimpo)</b> — “para cada caractere (<code class="i">char</code>) do texto”. Igual ao <code class="i">for letra in texto:</code> do Python.</li>
+      <li data-k="4"><b>!char.IsDigit(letra)</b> — o <code class="i">!</code> significa <b>NÃO</b>. “Se NÃO é um dígito, é inválido”.</li>
+    </ol>
+  </figure>
+
+  <p>Por fim, o formatador. <code class="i">Substring(início, quantidade)</code> recorta um pedaço do texto (a contagem começa em <b>0</b>, como no Python):</p>
+  <div class="chars" aria-label="posições do CPF">
+    <span class="g1"><small>0</small>1</span><span class="g1"><small>1</small>2</span><span class="g1"><small>2</small>3</span>
+    <span class="g2"><small>3</small>4</span><span class="g2"><small>4</small>5</span><span class="g2"><small>5</small>6</span>
+    <span class="g3"><small>6</small>7</span><span class="g3"><small>7</small>8</span><span class="g3"><small>8</small>9</span>
+    <span class="g4"><small>9</small>0</span><span class="g4"><small>10</small>1</span>
+  </div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Helpers/CpfHelper.cs">public static string FormatarCompleto(string cpfLimpo)
+{
+    if (cpfLimpo.Length != 11)
+    {
+        return cpfLimpo;
+    }
+
+    string parte1  = cpfLimpo.«1|Substring(0, 3)»;   // "123"
+    string parte2  = cpfLimpo.«2|Substring(3, 3)»;   // "456"
+    string parte3  = cpfLimpo.«3|Substring(6, 3)»;   // "789"
+    string digitos = cpfLimpo.«4|Substring(9, 2)»;   // "01"
+
+    return «5|$"{parte1}.{parte2}.{parte3}-{digitos}"»;
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>Substring(0, 3)</b> — começa na posição 0 e pega <b>3</b> letras.</li>
+      <li data-k="2"><b>Substring(3, 3)</b> — começa na posição 3, pega 3.</li>
+      <li data-k="3"><b>Substring(6, 3)</b> — começa na 6, pega 3.</li>
+      <li data-k="4"><b>Substring(9, 2)</b> — começa na 9, pega as 2 últimas.</li>
+      <li data-k="5"><b>$"..."</b> — interpolação: tudo em <code class="i">{chaves}</code> vira o valor da variável. É o <code class="i">f"..."</code> do Python.</li>
+    </ol>
+  </figure>
+  <div class="box tip"><b class="t">E o mascarado?</b><p><code class="i">FormatarMascarado</code> é igual, mas termina em <code class="i">-**</code>. O código dele está no arquivo completo, logo abaixo. É assim que a listagem esconde os 2 últimos dígitos. Isso é feito <b>por segurança</b> e é um <b>padrão de mercado</b>: dados sensíveis como CPF não são exibidos por inteiro na tela (e a LGPD trata o CPF como dado pessoal). O código completo está no arquivo <code class="i">CpfHelper.cs</code> do repositório.</p></div>
+  <h4 style="margin:22px 0 4px">📄 Arquivo completo: <code class="i">CpfHelper.cs</code> (pronto para copiar)</h4>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Helpers/CpfHelper.cs">namespace CsharpLivecodeTri1Revisao;
+
+public static class CpfHelper
+{
+    public static string Sanitizar(string cpf)
+    {
+        if (string.IsNullOrWhiteSpace(cpf))
+        {
+            return string.Empty;
+        }
+
+        string limpo = cpf.Replace(".", "").Replace("-", "").Replace(" ", "");
+
+        return limpo;
+    }
+
+    public static bool EhValido(string cpfLimpo)
+    {
+        if (cpfLimpo.Length != 11)
+        {
+            return false;
+        }
+
+        foreach (char letra in cpfLimpo)
+        {
+            if (!char.IsDigit(letra))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static string FormatarCompleto(string cpfLimpo)
+    {
+        if (cpfLimpo.Length != 11)
+        {
+            return cpfLimpo;
+        }
+
+        string parte1 = cpfLimpo.Substring(0, 3);
+        string parte2 = cpfLimpo.Substring(3, 3);
+        string parte3 = cpfLimpo.Substring(6, 3);
+        string digitos = cpfLimpo.Substring(9, 2);
+
+        return $"{parte1}.{parte2}.{parte3}-{digitos}";
+    }
+
+    public static string FormatarMascarado(string cpfLimpo)
+    {
+        if (cpfLimpo.Length != 11)
+        {
+            return cpfLimpo;
+        }
+
+        string parte1 = cpfLimpo.Substring(0, 3);
+        string parte2 = cpfLimpo.Substring(3, 3);
+        string parte3 = cpfLimpo.Substring(6, 3);
+
+        return $"{parte1}.{parte2}.{parte3}-**";
+    }
+}</script>
+  </figure>
+  <div class="box ok"><b class="t">Checkpoint</b><p>Compile → 0 erros. (O programa só “faz coisas” a partir do Passo 7.)</p></div>
+  <label class="chk"><input type="checkbox" data-step="2"> Concluí o Passo 2</label>
+
+  <!-- PASSO 3 -->
+  <h3><span class="step-pill">PASSO 3</span> O molde <code class="i">PessoaRecord</code></h3>
+  <p class="onde">📁 <b>Onde:</b> botão direito na pasta <b>Models</b> ➜ <i>Adicionar</i> ➜ <i>Classe</i> ➜ <code class="i">PessoaRecord.cs</code>. (a classe criada vem como <code class="i">class</code>; troque a palavra por <code class="i">abstract record</code>).</p>
+  <p>Um <b>record</b> é um tipo feito para <b>guardar dados</b>. Depois de criado, os valores <b>não mudam</b> (imutável) e dois records com os mesmos valores são considerados <b>iguais</b>. Já o <b>abstract</b> diz: “este é só um molde, ninguém cria um <code class="i">PessoaRecord</code> puro — só os filhos dele”.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Models/PessoaRecord.cs">namespace CsharpLivecodeTri1Revisao;
+
+public «1|abstract record» PessoaRecord
+{
+    public string Nome { «2|get; init;» } = «3|string.Empty»;
+    public string Telefone { get; init; } = string.Empty;
+    public string Email { get; init; } = string.Empty;
+    public string CpfRaw { get; init; } = string.Empty;
+
+    «4|protected» PessoaRecord() { }
+
+    protected PessoaRecord(string nome, string telefone, string cpf, string email)
+    {
+        «5|Nome = nome;»
+        Telefone = telefone;
+        Email = email;
+        CpfRaw = «6|CpfHelper.Sanitizar(cpf)»;
+    }
+
+    public string ObterCpfFormatado() «7|=>» CpfHelper.FormatarCompleto(CpfRaw);
+    public string ObterCpfMascarado() => CpfHelper.FormatarMascarado(CpfRaw);
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>abstract record</b> — molde de dados que <b>não pode</b> ser criado com <code class="i">new</code> diretamente.</li>
+      <li data-k="2"><b>{ get; init; }</b> — <b>get</b>: qualquer um pode ler. <b>init</b>: só se escreve <b>na criação</b> do objeto; depois, travado.</li>
+      <li data-k="3"><b>string.Empty</b> — valor inicial <code class="i">""</code>, para a propriedade nunca começar como <code class="i">null</code>.</li>
+      <li data-k="4"><b>protected</b> — só esta classe e quem herda dela (ClienteRecord) podem usar este construtor.</li>
+      <li data-k="5"><b>Nome = nome;</b> — a <b>propriedade</b> (Maiúscula) recebe o <b>parâmetro</b> (minúscula). As linhas <code class="i">Telefone = telefone;</code> e <code class="i">Email = email;</code> fazem o mesmo para os outros dois dados.</li>
+      <li data-k="6"><b>CpfHelper.Sanitizar(...)</b> — chamada ao método static do Passo 2: guardamos o CPF já limpo. Não precisa de <code class="i">using</code> porque o <code class="i">CpfHelper</code> está no <b>mesmo namespace</b> (<code class="i">CsharpLivecodeTri1Revisao</code>) deste arquivo.</li>
+      <li data-k="7"><b>=&gt;</b> — atalho para “<code class="i">{ return ...; }</code>” quando o método tem uma linha só.</li>
+    </ol>
+  </figure>
+  <p class="hint" style="font-size:14px">O arquivo completo tem também <code class="i">Telefone</code>, <code class="i">Email</code> e <code class="i">ObterCpfMascarado()</code>: seguem o mesmo padrão.</p>
+  <div class="box think"><b class="t">Pare e pense</b><p><b>Construtor</b> é um método especial que roda no <code class="i">new</code>. Como identificá-lo? Tem o <b>mesmo nome da classe</b> e <b>não tem tipo de retorno</b> (nem void).</p></div>
+  <div class="box py"><b class="t">Ponte Python</b><p>O <code class="i">__init__</code> do Python é o construtor. Em C# ele <b>tem o nome da classe</b> e pode haver <b>vários</b> (um vazio e um com parâmetros), cada um com assinatura diferente.</p></div>
+
+  <table>
+    <tr><th>Tipo</th><th>Quando usar</th><th>Muda depois de criado?</th></tr>
+    <tr><td><code>class</code></td><td>Objeto com comportamento e estado que muda</td><td>Sim (por padrão)</td></tr>
+    <tr><td><code>record</code></td><td>Dados que só serão lidos (cliente, pedido...)</td><td><b>Não</b>, quando usa <code>init</code> (como no nosso projeto)</td></tr>
+    <tr><td><code>struct</code></td><td>Valor pequeno e leve</td><td>—</td></tr>
+  </table>
+  <h4 style="margin:22px 0 4px">E o <code class="i">struct</code>? Tipo de valor × tipo de referência</h4>
+  <p>Nós não criamos nenhum <code class="i">struct</code> neste projeto, mas <b>já usamos vários prontos</b>: <code class="i">int</code>, <code class="i">bool</code>, <code class="i">double</code> e o <code class="i">DateTime</code> do <code class="i">DataCadastro</code> são todos <code class="i">struct</code>. Eles são <b>tipos de valor</b>; já <code class="i">class</code> e <code class="i">record</code> são <b>tipos de referência</b>:</p>
+  <table>
+    <tr><th></th><th>Tipo de valor (<code>struct</code>)</th><th>Tipo de referência (<code>class</code>, <code>record</code>)</th></tr>
+    <tr><td><b>Exemplos</b></td><td><code>int</code>, <code>bool</code>, <code>double</code>, <code>DateTime</code></td><td><code>ClienteRecord</code>, <code>string</code>, <code>List&lt;...&gt;</code></td></tr>
+    <tr><td><b>Ao passar para um método</b></td><td>Vai uma <b>cópia</b> do valor</td><td>Vai a <b>etiqueta</b>, que aponta para a mesma caixa</td></tr>
+    <tr><td><b>Pode ser <code>null</code>?</b></td><td>Não</td><td>Sim</td></tr>
+  </table>
+  <div class="box tip"><b class="t">Para guardar</b><p>Criar o <b>seu próprio</b> <code class="i">struct</code> é raro, e fica para um estudo mais à frente. Por ora, basta saber que <code class="i">int</code> e <code class="i">DateTime</code> são <code class="i">struct</code> e que o <code class="i">record</code> <b>não é</b> um deles: ele é de referência, como a <code class="i">class</code>.</p></div>
+
+  <label class="chk"><input type="checkbox" data-step="3"> Concluí o Passo 3</label>
+
+  <!-- PASSO 4 -->
+  <h3><span class="step-pill">PASSO 4</span> A ferramenta <code class="i">ServicoEmail</code></h3>
+  <p class="onde">📁 <b>Onde:</b> botão direito na pasta <b>Services</b> ➜ <i>Adicionar</i> ➜ <i>Classe</i> ➜ <code class="i">ServicoEmail.cs</code>.</p>
+  <p>O <code class="i">ClienteRecord</code> (Passo 5) <b>chama</b> o <code class="i">ServicoEmail.Enviar(...)</code>. Por isso ele precisa existir <b>antes</b>: se você criar o <code class="i">ClienteRecord</code> primeiro, o compilador reclama que o nome <code class="i">ServicoEmail</code> não existe (erro <code class="i">CS0103</code>).</p>
+  <p>Ela envia o e-mail pelo Gmail. Para o envio funcionar de verdade, você troca <code class="i">"SEU GMAIL"</code> e <code class="i">"SUA SENHA DE APP"</code> pelos seus dados (como fazer está no <b>Passo extra</b>, no fim do capítulo 7). Enquanto não trocar, aparece “✘ Erro ao enviar e-mail” na tela, e isso é esperado: o programa não quebra.</p>
+
+  <div class="box warn"><b class="t">Atenção: este não é o modo mais seguro</b>
+    <p>Aqui vamos escrever o e-mail e a senha <b>direto no código</b>, só para simplificar. Isso <b>não é o modo mais seguro</b>: se você fizer <code class="i">git push</code> com a senha preenchida, <b>qualquer pessoa</b> pode ler e usar a sua conta. No futuro vamos aprender o jeito profissional, com <b>variáveis de ambiente</b> e <b>configurações do projeto</b>. Por enquanto: use sempre uma <b>senha de app</b> (nunca a senha normal da conta) e <b>não suba esse arquivo para o GitHub</b> com a senha preenchida.</p></div>
+
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/ServicoEmail.cs">using System;
+using System.Net;
+using System.Net.Mail;
+
+namespace CsharpLivecodeTri1Revisao;
+
+public static class «1|ServicoEmail»
+{
+    private static readonly string SmtpServer = "smtp.gmail.com";
+    private static readonly int SmtpPort = 587;
+
+    private static readonly string EmailRemetente = «2|"SEU GMAIL"»;
+    private static readonly string SenhaApp = «2|"SUA SENHA DE APP"»; // Visite https://myaccount.google.com/apppasswords para criar
+
+    private static readonly string NomeRemetente = "Sistema de Clientes";
+
+    public static void Enviar(string nomeDestinatario, string emailDestinatario, string mensagem)
+    {
+        «3|try»
+        {
+            using («4|MailMessage carta = new MailMessage()»)
+            {
+                carta.From = new MailAddress(EmailRemetente, NomeRemetente);
+                carta.To.Add(emailDestinatario);
+                carta.Subject = "Notificação de Sistema";
+                carta.Body = $"<h1>Olá, {nomeDestinatario}!</h1><br>{mensagem}";
+                carta.IsBodyHtml = true;
+
+                using («5|SmtpClient carteiro = new SmtpClient(SmtpServer, SmtpPort)»)
+                {
+                    carteiro.Credentials = new NetworkCredential(EmailRemetente, SenhaApp);
+                    carteiro.EnableSsl = true;
+
+                    «6|carteiro.Send(carta)»;
+                }
+            }
+
+            Console.WriteLine($"   ✔ E-mail enviado para {emailDestinatario}!");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"   ✘ Erro ao enviar e-mail: {ex.Message}");
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>public static class</b> — caixa de ferramentas, como o <code class="i">CpfHelper</code>: chamamos <code class="i">ServicoEmail.Enviar(...)</code> sem <code class="i">new</code>.</li>
+      <li data-k="2"><b>"SEU GMAIL" e "SUA SENHA DE APP"</b> — textos de exemplo. Troque pelos seus dados para enviar de verdade. Com <code class="i">static readonly</code>, o valor é lido uma vez e a etiqueta fica colada. <b>Não é o modo mais seguro</b> guardar senha no código: no futuro aprenderemos variáveis de ambiente e configurações do projeto.</li>
+      <li data-k="3"><b>try</b> — enviar e-mail depende de internet, senha e destinatário válidos. Qualquer falha cai no <code class="i">catch</code> sem derrubar o programa.</li>
+      <li data-k="4"><b>MailMessage</b> — a <b>carta</b>: de quem, para quem, assunto e texto. O <code class="i">using</code> fecha o objeto sozinho no final do bloco.</li>
+      <li data-k="5"><b>SmtpClient</b> — o <b>carteiro</b> que entrega a carta ao servidor do Gmail (porta 587).</li>
+      <li data-k="6"><b>Send(carta)</b> — o envio de verdade. Pode demorar alguns segundos.</li>
+    </ol>
+    </figure>
+  <div class="box ok"><b class="t">Checkpoint</b><p>Compile → 0 erros. Ainda não dá para testar o envio: quem vai chamar o <code class="i">ServicoEmail</code> é o <code class="i">ClienteRecord</code>, no próximo passo.</p></div>
+  <label class="chk"><input type="checkbox" data-step="4"> Concluí o Passo 4</label>
+
+  <!-- PASSO 5 -->
+  <h3><span class="step-pill">PASSO 5</span> O <code class="i">ClienteRecord</code>: herança + interface</h3>
+  <p>Aqui juntamos tudo: o cliente <b>herda</b> os dados de <code class="i">PessoaRecord</code> e <b>assina</b> o contrato <code class="i">INotificavel</code>. O método dele chama o <code class="i">ServicoEmail</code>, criado no Passo 4.</p>
+  <p class="onde">📁 <b>Onde:</b> botão direito na pasta <b>Models</b> ➜ <i>Adicionar</i> ➜ <i>Classe</i> ➜ <code class="i">ClienteRecord.cs</code>.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Models/ClienteRecord.cs">using System;
+
+namespace CsharpLivecodeTri1Revisao;
+
+public record ClienteRecord «1|: PessoaRecord, INotificavel»
+{
+    public DateTime DataCadastro { get; init; } = «2|DateTime.Now»;
+
+    public ClienteRecord() «3|: base()» { }
+
+    public ClienteRecord(string nome, string telefone, string cpf, string email)
+        «4|: base(nome, telefone, cpf, email)»
+    {
+    }
+
+    public void «5|EnviarNotificacao»(string mensagem)
+    {
+        Console.WriteLine();
+        Console.WriteLine($"[ENVIANDO E-MAIL] -> Para: {Nome} ({Email})");
+        Console.WriteLine($"   Mensagem: \"{mensagem}\"");
+
+        «6|ServicoEmail.Enviar(Nome, Email, mensagem)»;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>: PessoaRecord, INotificavel</b> — o <b>dois pontos</b> faz duas coisas: <b>herda</b> de <code class="i">PessoaRecord</code> (só um pai!) e <b>assina</b> o contrato <code class="i">INotificavel</code> (pode assinar vários).</li>
+      <li data-k="2"><b>DateTime.Now</b> — data e hora do computador no momento da criação.</li>
+      <li data-k="3"><b>: base()</b> — “chame o construtor vazio do PAI”. Usado pelo leitor de JSON.</li>
+      <li data-k="4"><b>: base(nome, ...)</b> — “repasse estes parâmetros ao construtor do PAI”. O pai guarda; o filho não repete o trabalho.</li>
+      <li data-k="5"><b>EnviarNotificacao</b> — a assinatura precisa ser <b>idêntica</b> à da interface. Se faltar, o código <b>não compila</b>.</li>
+      <li data-k="6"><b>ServicoEmail.Enviar(...)</b> — chama uma ferramenta <b>static</b> pelo nome da classe, sem <code class="i">new</code>. Ela envia o e-mail pelo Gmail (criada no <b>Passo 4</b>).</li>
+    </ol>
+  </figure>
+  <p><b>O que acontece quando você escreve</b> <code class="i">new ClienteRecord("Ana", "1199", "123.456.789-01", "ana@x.com")</code>:</p>
+  <div class="flow">
+    <div class="st a"><b>1 · Filho</b>O construtor do <code>ClienteRecord</code> é chamado</div>
+    <div class="st b"><b>2 · Pai</b><code>: base(...)</code> repassa os dados ao <code>PessoaRecord</code></div>
+    <div class="st c"><b>3 · Limpeza</b>O pai chama <code>CpfHelper.Sanitizar</code></div>
+    <div class="st d"><b>4 · Pronto</b>Objeto criado com CPF só em números</div>
+  </div>
+  <div class="box ok"><b class="t">Checkpoint</b><p>Compile → 0 erros. Apague de propósito o método <code class="i">EnviarNotificacao</code> e veja o compilador reclamar do contrato. Depois devolva.</p></div>
+  <label class="chk"><input type="checkbox" data-step="5"> Concluí o Passo 5</label>
+
+  <!-- PASSO 6 -->
+  <h3><span class="step-pill">PASSO 6</span> O <code class="i">GerenciadorClientes</code>: Dictionary + JSON</h3>
+  <p>Esta classe <b>não é static</b>: ela guarda dados (a tabela de clientes). Vamos por partes.</p>
+  <p class="onde">📁 <b>Onde:</b> botão direito na pasta <b>Services</b> ➜ <i>Adicionar</i> ➜ <i>Classe</i> ➜ <code class="i">GerenciadorClientes.cs</code>.</p>
+
+  <h4 style="margin:18px 0 4px">6a · Os campos e o construtor (os “dados” da classe)</h4>
+  <p>Os campos <code class="i">_caminhoArquivoJson</code> e <code class="i">_caminhoHistorico</code> guardam o caminho dos dois arquivos. As partes <b>6b a 6d</b> entram <b>dentro desta classe</b>, antes da última chave <code class="i">}</code>.</p>
+  <div class="box warn"><b class="t">Não compile ainda</b><p>O construtor chama o <code class="i">CarregarDeJson()</code>, que só vamos criar na parte <b>6b</b>. Até lá o compilador vai reclamar que ele não existe, e isso é normal: haverá mais pedaços de código. Só compile no final do passo.</p></div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
+
+namespace CsharpLivecodeTri1Revisao;
+
+public class GerenciadorClientes
+{
+    private «1|readonly» string _caminhoArquivoJson;
+
+    private readonly string _caminhoHistorico;
+
+    private readonly «2|Dictionary<string, ClienteRecord>» _tabelaClientes =
+        new Dictionary<string, ClienteRecord>();
+
+    «3|public GerenciadorClientes()»
+    {
+        string pasta = «4|Path.Combine»(AppDomain.CurrentDomain.BaseDirectory, "arquivos");
+
+        if (!Directory.Exists(pasta))
+        {
+            Directory.CreateDirectory(pasta);
+        }
+
+        _caminhoArquivoJson = Path.Combine(pasta, "usuarios.json");
+        _caminhoHistorico = Path.Combine(pasta, "historico.txt");
+
+        CarregarDeJson();
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>readonly</b> — cola a <b>etiqueta</b>: este campo não pode passar a apontar para outro objeto. Repare que ele nasce <b>sem valor</b>: quem dá o valor é o construtor, o segundo lugar permitido (capítulo 4).</li>
+      <li data-k="2"><b>Dictionary&lt;string, ClienteRecord&gt;</b> — o <code class="i">dict</code> do Python. Chave = CPF (texto), valor = o cliente. Busca por chave é <b>instantânea</b>.</li>
+      <li data-k="3"><b>Construtor</b> — roda uma vez no <code class="i">new</code>. Aqui montamos a pasta e o caminho dos <b>dois arquivos</b> (<code class="i">usuarios.json</code> e <code class="i">historico.txt</code>), e já carregamos os clientes salvos antes.</li>
+      <li data-k="4"><b>Path.Combine</b> — junta os pedaços do caminho com a barra certa do sistema. Primeiro montamos a pasta <code class="i">arquivos</code>; depois o <code class="i">if (!Directory.Exists)</code> confere e o <code class="i">Directory.CreateDirectory</code> a cria se precisar, e o caminho do arquivo fica dentro dela.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">6b · Salvar e carregar em JSON</h4>
+  <div class="flow">
+    <div class="st a"><b>Salvar</b>Dicionário na memória</div>
+    <div class="st b"><b>Serialize</b>vira um texto JSON</div>
+    <div class="st c"><b>WriteAllText</b>grava o texto no arquivo</div>
+    <div class="st d"><b>usuarios.json</b>fica no disco 💾</div>
+  </div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">// continuação de Services/GerenciadorClientes.cs: adicione o código abaixo DENTRO da classe GerenciadorClientes { }, antes da última chave
+private void SalvarEmJson()
+{
+    «1|try»
+    {
+        JsonSerializerOptions opcoes = new JsonSerializerOptions();
+        opcoes.«2|WriteIndented = true»;
+
+        string json = «3|JsonSerializer.Serialize»(_tabelaClientes, opcoes);
+        «4|File.WriteAllText»(_caminhoArquivoJson, json);
+    }
+    «5|catch (Exception ex)»
+    {
+        Console.WriteLine($"[ERRO AO SALVAR JSON]: {ex.Message}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>try</b> — “tente fazer isto”. Se algo der errado (disco cheio, arquivo aberto...), pula para o <code class="i">catch</code> em vez de derrubar o programa.</li>
+      <li data-k="2"><b>WriteIndented = true</b> — JSON bonito, com quebras de linha e recuo. Fácil de ler.</li>
+      <li data-k="3"><b>Serialize</b> — transforma objetos C# em <b>texto JSON</b>. (Em Python: <code class="i">json.dumps</code>.)</li>
+      <li data-k="4"><b>File.WriteAllText</b> — grava o texto no arquivo. Cria se não existe; <b>substitui</b> se existe.</li>
+      <li data-k="5"><b>catch (Exception ex)</b> — pega qualquer erro. <code class="i">ex.Message</code> é a descrição dele.</li>
+    </ol>
+  </figure>
+
+  <p>E o <code class="i">CarregarDeJson</code> faz o caminho de volta:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">// continuação de Services/GerenciadorClientes.cs: adicione o código abaixo DENTRO da classe GerenciadorClientes { }, antes da última chave
+private void CarregarDeJson()
+{
+    try
+    {
+        if («1|!File.Exists(_caminhoArquivoJson)»)
+        {
+            return;
+        }
+
+        string json = «2|File.ReadAllText»(_caminhoArquivoJson);
+
+        Dictionary<string, ClienteRecord> dadosCarregados =
+            JsonSerializer.«3|Deserialize<Dictionary<string, ClienteRecord>>»(json);
+
+        if (dadosCarregados != null)
+        {
+            «4|foreach (KeyValuePair<string, ClienteRecord> item in dadosCarregados)»
+            {
+                _tabelaClientes.Add(item.Key, item.Value);
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[AVISO AO CARREGAR ARQUIVO JSON]: {ex.Message}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>!File.Exists</b> — na 1ª vez o arquivo não existe. Não é erro: só não há o que carregar, então saímos com <code class="i">return</code>.</li>
+      <li data-k="2"><b>ReadAllText</b> — lê o arquivo inteiro como um texto.</li>
+      <li data-k="3"><b>Deserialize&lt;...&gt;</b> — JSON ➜ objetos. O que está entre <code class="i">&lt; &gt;</code> diz <b>qual tipo</b> estamos reconstruindo.</li>
+      <li data-k="4"><b>foreach ... in</b> — percorre o dicionário. Cada <code class="i">item</code> tem <code class="i">.Key</code> (chave) e <code class="i">.Value</code> (valor).</li>
+    </ol>
+  </figure>
+  <p>O arquivo gerado é assim (você pode abrir no bloco de notas):</p>
+<pre class="term w">{
+  "12345678901": {
+    "DataCadastro": "2026-12-06T09:46:18-03:00",
+    "Nome": "Ana",
+    "Telefone": "1199",
+    "Email": "ana@x.com",
+    "CpfRaw": "12345678901"
+  }
+}</pre>
+  <div class="box think"><b class="t">Reveja as duas etapas</b>
+    <p>No <code class="i">SalvarEmJson</code>: <b>① Serialize</b> (objeto ➜ texto, nada de disco) e <b>② WriteAllText</b> (texto ➜ arquivo, nada de JSON). No <code class="i">CarregarDeJson</code>: <b>① ReadAllText</b> e <b>② Deserialize</b>. Se travar, volte ao <b>capítulo 6</b>: o mapa dos três mundos.</p></div>
+
+  <h4 style="margin:22px 0 4px">6c · Streaming: o histórico em <code class="i">historico.txt</code></h4>
+  <p>Além do JSON (escrita “normal”), cada cadastro e remoção vira <b>uma linha</b> num arquivo de texto, gravada em <b>streaming</b>. Depois lemos de volta, linha por linha.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">// continuação de Services/GerenciadorClientes.cs: adicione o código abaixo DENTRO da classe GerenciadorClientes { }, antes da última chave
+private void RegistrarHistorico(string acao)
+{
+    try
+    {
+        «1|using» («2|StreamWriter escritor = new StreamWriter(_caminhoHistorico, true)»)
+        {
+            escritor.WriteLine($"{«3|DateTime.Now:dd/MM/yyyy HH:mm:ss»} - {acao}");
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[ERRO AO GRAVAR HISTÓRICO]: {ex.Message}");
+    }
+}
+
+public List<string> LerHistorico()
+{
+    List<string> linhas = new List<string>();
+
+    «5|if (!File.Exists(_caminhoHistorico))»
+    {
+        return linhas;
+    }
+
+    try
+    {
+        using (StreamReader leitor = new StreamReader(_caminhoHistorico))
+        {
+            string linha = leitor.ReadLine();
+
+            «4|while (linha != null)»
+            {
+                linhas.Add(linha);
+                linha = leitor.ReadLine();
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[ERRO AO LER HISTÓRICO]: {ex.Message}");
+    }
+
+    return linhas;
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>using</b> — fecha o arquivo sozinho ao terminar o bloco.</li>
+      <li data-k="2"><b>new StreamWriter(caminho, true)</b> — o <b>true</b> é o <b>append</b>: acrescenta no final, <b>preservando</b> o histórico.</li>
+      <li data-k="3"><b>DateTime.Now:dd/MM/yyyy HH:mm:ss</b> — data e hora atuais com o formato escolhido (Etapa 3).</li>
+      <li data-k="4"><b>while (linha != null)</b> — lê até o arquivo acabar (<code class="i">null</code> = fim). Cada volta guarda uma linha na lista.</li>
+      <li data-k="5"><b>File.Exists</b> — se o arquivo de histórico ainda não existe (nada foi cadastrado), devolvemos a lista <b>vazia</b> em vez de dar erro. O <code class="i">try/catch</code> nos dois métodos evita que um problema de arquivo derrube o programa.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">6d · Total, adicionar, buscar, deletar e listar</h4>
+  <p>Estes membros usam o campo do dicionário e chamam o <code class="i">SalvarEmJson</code> (6b) e o <code class="i">RegistrarHistorico</code> (6c), que já existem, e o <code class="i">CpfHelper</code> (Passo 2).</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Services/GerenciadorClientes.cs">// continuação de Services/GerenciadorClientes.cs: adicione o código abaixo DENTRO da classe GerenciadorClientes { }, antes da última chave
+public int TotalCadastrados «1|=> _tabelaClientes.Count»;
+
+public bool Adicionar(ClienteRecord cliente)
+{
+    if («2|_tabelaClientes.ContainsKey(cliente.CpfRaw)»)
+    {
+        return false;
+    }
+
+    _tabelaClientes.«3|Add»(cliente.CpfRaw, cliente);
+    SalvarEmJson();
+    RegistrarHistorico($"Cadastrou {cliente.Nome} (CPF {cliente.ObterCpfMascarado()})");
+    return true;
+}
+
+public bool TentarBuscarPorCpf(string cpfDigitado, «4|out ClienteRecord cliente»)
+{
+    string cpfLimpo = CpfHelper.Sanitizar(cpfDigitado);
+
+    bool achou = _tabelaClientes.«5|TryGetValue»(cpfLimpo, out cliente);
+
+    return achou;
+}
+
+public bool Deletar(string cpfDigitado)
+{
+    string cpfLimpo = CpfHelper.Sanitizar(cpfDigitado);
+
+    bool removeu = _tabelaClientes.«6|Remove»(cpfLimpo);
+
+    if (removeu)
+    {
+        SalvarEmJson();
+        RegistrarHistorico($"Removeu o CPF {CpfHelper.FormatarMascarado(cpfLimpo)}");
+    }
+
+    return removeu;
+}
+
+public IEnumerable<ClienteRecord> ObterTodos()
+{
+    return _tabelaClientes.«7|Values»;
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>=&gt; ... Count</b> — propriedade só de leitura: toda vez que alguém lê <code class="i">TotalCadastrados</code>, ele conta de novo.</li>
+      <li data-k="2"><b>ContainsKey</b> — pergunta: “essa chave já existe?”. É o <code class="i">if cpf in d</code> do Python. Evita CPF duplicado.</li>
+      <li data-k="3"><b>Add(chave, valor)</b> — põe no dicionário. Se a chave já existisse, daria erro (por isso o <code class="i">if</code> antes).</li>
+      <li data-k="4"><b>out ClienteRecord cliente</b> — o segundo retorno: o cliente encontrado (ou <code class="i">null</code>).</li>
+      <li data-k="5"><b>TryGetValue</b> — busca <b>segura</b>: se não achar, devolve <code class="i">false</code> e <b>não dá erro</b>.</li>
+      <li data-k="6"><b>Remove(chave)</b> — tira do dicionário e devolve <code class="i">true</code> se a chave existia (ou <code class="i">false</code> se não achou). Só salvamos o JSON e registramos no histórico <b>se removeu</b>.</li>
+      <li data-k="7"><b>Values</b> — todos os valores do dicionário (os clientes), sem as chaves. O tipo <code class="i">IEnumerable&lt;ClienteRecord&gt;</code> quer dizer “uma sequência que dá para percorrer com <code class="i">foreach</code>”.</li>
+    </ol>
+  </figure>
+  <div class="box warn"><b class="t">Cuidado: a armadilha do dicionário</b>
+    <p>Em Python, <code class="i">d.get("x")</code> devolve <code class="i">None</code>. Em C#, <code class="i">d["x"]</code> com chave que <b>não existe</b> <b>explode</b> com <code class="i">KeyNotFoundException</code>. Por isso usamos <b>sempre</b> <code class="i">TryGetValue</code> (ou <code class="i">ContainsKey</code> antes).</p></div>
+
+  <div class="box ok"><b class="t">Checkpoint</b><p>Compile → 0 erros.</p></div>
+  <label class="chk"><input type="checkbox" data-step="6"> Concluí o Passo 6</label>
+
+  <!-- PASSO 7 -->
+  <h3><span class="step-pill">PASSO 7</span> O <code class="i">Program</code>: o menu com <code class="i">while</code></h3>
+  <p class="onde">📁 <b>Onde:</b> o <code class="i">Program.cs</code> já existe, <b>na raiz</b> do projeto (fora das pastas). Abra e substitua o conteúdo.</p>
+
+  <h4 style="margin:22px 0 4px">7a · O arquivo e o método de apoio <code class="i">LerTexto</code></h4>
+  <p>Começamos pelo arquivo inteiro: os <code class="i">using</code>, o namespace e a classe, com o primeiro método dentro. As partes <b>7b a 7h</b> entram <b>dentro da classe</b>, antes da última chave <code class="i">}</code>, na <b>ordem em que o código compila</b>: o <code class="i">Main</code> vem por último, porque ele chama todos os outros.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace CsharpLivecodeTri1Revisao;
+
+public class Program
+{
+
+    private static «1|string» LerTexto()
+    {
+        string texto = Console.ReadLine();
+
+        «2|if (texto == null)»
+        {
+            return "";
+        }
+
+        return «3|texto.Trim()»;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>string</b> — este método <b>devolve</b> um texto (por isso tem <code class="i">return</code>).</li>
+      <li data-k="2"><b>texto == null</b> — <code class="i">ReadLine()</code> pode devolver <code class="i">null</code> se a entrada acabar. Guarda: devolvemos <code class="i">""</code> para nada quebrar.</li>
+      <li data-k="3"><b>Trim()</b> — remove espaços das pontas. É o <code class="i">.strip()</code> do Python.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7b · A tabela: <code class="i">ExibirTabelaFormatada</code></h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static void ExibirTabelaFormatada(«1|IEnumerable<PessoaRecord> pessoas»)
+{
+    Console.WriteLine();
+
+    Console.WriteLine($"{"Nome",-18} | {"Telefone",-14} | {"CPF",-16} | {"E-mail",-25}");
+    Console.WriteLine(«2|new string('-', 80)»);
+
+    foreach (PessoaRecord p in pessoas)
+    {
+        string nomeExibicao = «3|p.Nome.Length > 16 ? p.Nome.Substring(0, 13) + "..." : p.Nome»;
+
+        Console.WriteLine($"{nomeExibicao,-18} | {p.Telefone,-14} | {p.ObterCpfMascarado(),-16} | {p.Email,-25}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>IEnumerable&lt;PessoaRecord&gt;</b> — a tabela só precisa de Nome, CPF e e-mail: tudo isso está na <b>superclasse</b>. Peça o mais genérico que serve.</li>
+      <li data-k="2"><b>new string('-', 80)</b> — cria um texto com o caractere <code class="i">-</code> repetido 80 vezes. É o <code class="i">"-" * 80</code> do Python.</li>
+      <li data-k="3"><b>condição ? A : B</b> — o <code class="i">if/else</code> em uma linha (em Python: <code class="i">A if condição else B</code>). Se o nome tiver mais de 16 letras, corta e põe <code class="i">...</code>, para não bagunçar a tabela.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">A tabela alinhada</h4>
+  <p>O truque do alinhamento está no número depois da vírgula. <b>Negativo = alinha à esquerda</b>:</p>
+<pre class="term w">Console.WriteLine($"{"Nome",-18} | {"Telefone",-14} | {"CPF",-16}");
+                     ↑      ↑
+             o que imprimir  largura da coluna (18 espaços, "-" = esquerda)</pre>
+  <div class="box py"><b class="t">Ponte Python</b><p>Em Python você faria <code class="i">f"{nome:&lt;18}"</code>. Em C# é <code class="i">{nome,-18}</code>. Mesma ideia, sintaxe diferente.</p></div>
+
+  <h4 style="margin:22px 0 4px">7c · Tipando pela abstração: <code class="i">EnviarParaTodos</code></h4>
+  <p>Aqui aplicamos o capítulo 5. Repare no <b>tipo do parâmetro</b>:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static void EnviarParaTodos(«1|IEnumerable<INotificavel> destinatarios», string mensagem)
+{
+    foreach (INotificavel destinatario in destinatarios)
+    {
+        «2|destinatario.EnviarNotificacao(mensagem)»;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>IEnumerable&lt;INotificavel&gt;</b> — o método pede <b>qualquer coleção de notificáveis</b>. Não sabe que existe um <code class="i">ClienteRecord</code>.</li>
+      <li data-k="2"><b>EnviarNotificacao</b> — <b>polimorfismo dinâmico</b>: cada objeto roda a <b>sua</b> versão.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7d · Mostrar o histórico</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static void MostrarHistorico(GerenciadorClientes gerenciador)
+{
+    Console.Clear();
+    Console.WriteLine("--- HISTÓRICO DE OPERAÇÕES ---");
+    Console.WriteLine();
+
+    List<string> linhas = «1|gerenciador.LerHistorico()»;
+
+    «2|if (linhas.Count == 0)»
+    {
+        Console.WriteLine("Nenhuma operação registrada ainda.");
+    }
+    else
+    {
+        «3|foreach (string linha in linhas)»
+        {
+            Console.WriteLine(linha);
+        }
+    }
+
+    Console.WriteLine("\nPressione ENTER para voltar ao menu principal.");
+    Console.ReadLine();
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>LerHistorico()</b> — o método do Gerenciador que lê o <code class="i">historico.txt</code> em <b>streaming</b> e devolve uma <code class="i">List&lt;string&gt;</code>, uma linha por item.</li>
+      <li data-k="2"><b>linhas.Count == 0</b> — a lista está vazia? Então não houve nenhuma operação ainda, e avisamos.</li>
+      <li data-k="3"><b>foreach ... in</b> — percorre a lista e mostra cada linha do histórico.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7e · O cadastro, com guardas e o retorno <code class="i">bool</code></h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static «1|void» MenuCadastrar(GerenciadorClientes gerenciador)
+{
+    Console.Clear();
+    Console.WriteLine("--- CADASTRO DE NOVO USUÁRIO ---");
+
+    Console.Write("Digite o Nome: ");
+    string nome = LerTexto();
+
+    Console.Write("Digite o Telefone: ");
+    string telefone = LerTexto();
+
+    Console.Write("Digite o CPF (com ou sem pontuação): ");
+    string cpf = LerTexto();
+
+    Console.Write("Digite o E-mail: ");
+    string email = LerTexto();
+
+    «2|if (string.IsNullOrWhiteSpace(nome))»
+    {
+        Console.WriteLine("\n[ERRO] O nome é obrigatório! Pressione ENTER para retornar.");
+        Console.ReadLine();
+        return;
+    }
+
+    string cpfLimpo = CpfHelper.Sanitizar(cpf);
+    «3|if (!CpfHelper.EhValido(cpfLimpo))»
+    {
+        Console.WriteLine("\n[ERRO] CPF inválido! Informe exatamente 11 números. Pressione ENTER para retornar.");
+        Console.ReadLine();
+        return;
+    }
+
+    ClienteRecord novoCliente = «4|new ClienteRecord»(nome, telefone, cpf, email);
+
+    «5|if (gerenciador.Adicionar(novoCliente))»
+    {
+        Console.WriteLine($"\n[SUCESSO] Usuário '{nome}' cadastrado e salvo no arquivo JSON!");
+    }
+    else
+    {
+        Console.WriteLine($"\n[ERRO] O CPF '{novoCliente.ObterCpfFormatado()}' já está cadastrado no sistema!");
+    }
+
+    Console.WriteLine("\nPressione ENTER para voltar ao menu principal.");
+    Console.ReadLine();
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>void</b> — só executa uma ação (pergunta, valida, salva). Não devolve nada.</li>
+      <li data-k="2"><b>IsNullOrWhiteSpace</b> — verdadeiro se for vazio, <code class="i">null</code> ou só espaços. 1ª guarda.</li>
+      <li data-k="3"><b>!EhValido</b> — usa o método do <b>Passo 2</b>. 2ª guarda: CPF sem 11 números não passa.</li>
+      <li data-k="4"><b>new ClienteRecord(...)</b> — cria o objeto (chama o construtor do Passo 5).</li>
+      <li data-k="5"><b>if (Adicionar(...))</b> — <code class="i">Adicionar</code> devolve <code class="i">bool</code>, então ele serve direto como condição: <code class="i">true</code> = cadastrou, <code class="i">false</code> = duplicado.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7f · Listar todos os clientes</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static void MenuListarTodos(GerenciadorClientes gerenciador)
+{
+    Console.Clear();
+    Console.WriteLine("--- LISTAGEM DE USUÁRIOS CADASTRADOS ---");
+
+    «1|if (gerenciador.TotalCadastrados == 0)»
+    {
+        Console.WriteLine("\nNenhum usuário cadastrado até o momento.");
+        Console.WriteLine("\nPressione ENTER para voltar ao menu principal.");
+        Console.ReadLine();
+        return;
+    }
+
+    «2|ExibirTabelaFormatada(gerenciador.ObterTodos())»;
+
+    Console.WriteLine("\n--------------------------------------------------");
+    Console.WriteLine("1 - Voltar ao Menu Principal");
+    Console.WriteLine("2 - Enviar Mensagem para a Lista Toda");
+    Console.WriteLine("3 - Ver Histórico de Operações (lido do arquivo historico.txt)");
+    Console.WriteLine("--------------------------------------------------");
+    Console.Write("Escolha uma opção: ");
+
+    string subOpcao = LerTexto();
+
+    if (subOpcao == "2")
+    {
+        Console.Write("\nDigite a mensagem e pressione ENTER para enviar: ");
+        string mensagem = LerTexto();
+
+        Console.WriteLine("\n--- INICIANDO DISPARO DE MENSAGENS EM MASSA ---");
+
+        «3|EnviarParaTodos(gerenciador.ObterTodos(), mensagem)»;
+
+        Console.WriteLine("\n[CONCLUÍDO] Envio finalizado. Veja acima o resultado de cada e-mail.");
+        Console.WriteLine("Pressione ENTER para voltar ao menu principal.");
+        Console.ReadLine();
+    }
+    else if (subOpcao == "3")
+    {
+        MostrarHistorico(gerenciador);
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>TotalCadastrados == 0</b> — 1ª guarda: sem clientes, avisa e sai do método com <code class="i">return</code>. É a propriedade <code class="i">=&gt; Count</code> do Gerenciador.</li>
+      <li data-k="2"><b>ExibirTabelaFormatada(...)</b> — desenha a tabela. <code class="i">ObterTodos()</code> devolve os clientes. O método da tabela foi criado em <b>7b</b>.</li>
+      <li data-k="3"><b>EnviarParaTodos(...)</b> — entrega a mensagem para a lista toda. Criado em <b>7c</b>, é onde mora o <b>polimorfismo</b>.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7g · Buscar por CPF, com submenu</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+private static void MenuBuscarPorCpf(GerenciadorClientes gerenciador)
+{
+    Console.Clear();
+    Console.WriteLine("--- BUSCA DE USUÁRIO POR CPF ---");
+    Console.Write("Digite o CPF do usuário (com ou sem pontuação): ");
+    string cpfBusca = LerTexto();
+
+    if (!«1|gerenciador.TentarBuscarPorCpf(cpfBusca, out ClienteRecord cliente)»)
+    {
+        Console.WriteLine("\n[NÃO ENCONTRADO] Nenhum usuário localizado com o CPF informado.");
+        Console.WriteLine("Pressione ENTER para retornar ao menu.");
+        Console.ReadLine();
+        return;
+    }
+
+    «2|bool noSubMenu = true;
+
+    while (noSubMenu)»
+    {
+        Console.Clear();
+        Console.WriteLine("--- USUÁRIO ENCONTRADO ---");
+
+        List<ClienteRecord> listaComUm = new List<ClienteRecord>();
+        listaComUm.Add(cliente);
+        ExibirTabelaFormatada(listaComUm);
+
+        Console.WriteLine("\n--------------------------------------------------");
+        Console.WriteLine("1 - Voltar ao Menu Principal");
+        Console.WriteLine("2 - Deletar os Dados Deste Usuário");
+        Console.WriteLine("3 - Enviar Mensagem Individual");
+        Console.WriteLine("--------------------------------------------------");
+        Console.Write("Escolha uma opção: ");
+
+        string subOpcao = LerTexto();
+
+        «3|switch (subOpcao)»
+        {
+            case "1":
+                noSubMenu = false;
+                break;
+
+            case "2":
+                Console.Write($"\nTem certeza que deseja deletar o usuário '{cliente.Nome}'? (S/N): ");
+                string confirmacao = «4|LerTexto().ToUpper()»;
+
+                if (confirmacao == "S")
+                {
+                    «5|gerenciador.Deletar(cliente.CpfRaw)»;
+                    Console.WriteLine("\n[SUCESSO] Usuário removido do sistema e do arquivo JSON!");
+                    Console.WriteLine("Pressione ENTER para voltar ao menu principal.");
+                    Console.ReadLine();
+                    noSubMenu = false;
+                }
+                else
+                {
+                    Console.WriteLine("\nOperação cancelada. Pressione ENTER para continuar.");
+                    Console.ReadLine();
+                }
+                break;
+
+            case "3":
+                Console.Write("\nDigite a mensagem e pressione ENTER para enviar: ");
+                string mensagem = LerTexto();
+
+                «6|cliente.EnviarNotificacao(mensagem)»;
+
+                Console.WriteLine("\n[CONCLUÍDO] Envio finalizado. Veja acima o resultado do e-mail.");
+                Console.WriteLine("Pressione ENTER para voltar ao menu principal.");
+                Console.ReadLine();
+                noSubMenu = false;
+                break;
+
+            default:
+                Console.WriteLine("\nOpção inválida! Pressione ENTER para tentar novamente.");
+                Console.ReadLine();
+                break;
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>TentarBuscarPorCpf(..., out ClienteRecord cliente)</b> — padrão <code class="i">TryXxx</code>: devolve <code class="i">bool</code> (achou ou não) e entrega o cliente pelo <code class="i">out</code>. Dá para declarar a variável <code class="i">cliente</code> direto na chamada. Se não achou (<code class="i">!</code>), avisa e sai.</li>
+      <li data-k="2"><b>while (noSubMenu)</b> — o submenu também é um laço: repete até o usuário escolher uma opção que vira <code class="i">noSubMenu = false</code>.</li>
+      <li data-k="3"><b>switch (subOpcao)</b> — 1 volta, 2 deleta e 3 envia mensagem. O <code class="i">default</code> cobre opção inválida.</li>
+      <li data-k="4"><b>ToUpper()</b> — passa o texto para maiúsculas, então “s” e “S” valem como confirmação.</li>
+      <li data-k="5"><b>Deletar(...)</b> — remove do dicionário, salva o JSON e registra no histórico (tudo dentro do Gerenciador).</li>
+      <li data-k="6"><b>EnviarNotificacao</b> — o cliente roda o <b>seu</b> método: o contrato do <code class="i">INotificavel</code> em ação.</li>
+    </ol>
+  </figure>
+
+  <h4 style="margin:22px 0 4px">7h · Por último, o <code class="i">Main</code>: o menu com <code class="i">while</code></h4>
+  <p>O <code class="i">Main</code> chama todos os métodos que criamos nas partes anteriores. Por isso ele fica <b>por último</b>: um método só pode ser chamado depois de existir.</p>
+  <p>Esta é a ideia central: <b>repetir o menu até o usuário digitar 4</b>. O esqueleto é um <code class="i">while</code> com um <code class="i">switch</code> dentro:</p>
+  <div class="flow">
+    <div class="st a"><b>while (executando)</b>mostra o menu</div>
+    <div class="st b"><b>LerTexto()</b>usuário digita 1, 2, 3 ou 4</div>
+    <div class="st c"><b>switch</b>chama o método da opção</div>
+    <div class="st d"><b>volta ao topo</b>até “4” virar <code>executando = false</code></div>
+  </div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Program.cs">// continuação de Program.cs: adicione o código abaixo DENTRO da classe Program { }, antes da última chave
+«1|public static void Main(string[] args)»
+{
+    «8|Console.OutputEncoding = Encoding.UTF8;
+    Console.InputEncoding = Encoding.UTF8;»
+
+    «2|GerenciadorClientes gerenciador = new GerenciadorClientes();»
+
+    «3|bool executando = true;»
+
+    «4|while (executando)»
+    {
+        Console.Clear();
+        Console.WriteLine("==================================================");
+        Console.WriteLine("    SISTEMA DE GESTÃO DE USUÁRIOS & CLIENTES      ");
+        Console.WriteLine("==================================================");
+        Console.WriteLine("1 - Adicionar Usuário");
+        Console.WriteLine("2 - Listar Todos os Usuários");
+        Console.WriteLine("3 - Buscar Usuário por CPF");
+        Console.WriteLine("4 - Encerrar Programa");
+        Console.WriteLine("==================================================");
+        Console.Write("Digite a opção desejada: ");
+
+        string opcao = LerTexto();
+
+        «5|switch (opcao)»
+        {
+            case "1":
+                MenuCadastrar(gerenciador);
+                «6|break;»
+            case "2":
+                MenuListarTodos(gerenciador);
+                break;
+            case "3":
+                MenuBuscarPorCpf(gerenciador);
+                break;
+            case "4":
+                executando = false;
+                Console.WriteLine("\nPrograma encerrado com sucesso. Até logo!");
+                break;
+            «7|default:»
+                Console.WriteLine("\n[Opção Inválida!] Pressione ENTER para tentar novamente.");
+                Console.ReadLine();
+                break;
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>public static void Main</b> — a porta de entrada. <code class="i">public</code>: o .NET precisa enxergá-lo. <code class="i">static</code>: o .NET chama sem criar objeto. <code class="i">void</code>: não devolve nada.</li>
+      <li data-k="2"><b>variável local</b> — o gerenciador é criado <b>uma vez</b>, aqui dentro do <code class="i">Main</code>. Variável local só existe no método onde nasceu. Por isso, mais abaixo, <b>entregamos</b> o gerenciador aos outros métodos por <b>parâmetro</b>: <code class="i">MenuCadastrar(gerenciador)</code>.</li>
+      <li data-k="3"><b>executando = true</b> — a “chave” do menu. Enquanto for <code class="i">true</code>, o laço continua.</li>
+      <li data-k="4"><b>while (executando)</b> — repete o bloco enquanto a condição for verdadeira. É o <code class="i">while</code> do Python com chaves.</li>
+      <li data-k="5"><b>switch (opcao)</b> — vários “if/elif” comparando a <b>mesma variável</b>. Cada <code class="i">case</code> é uma opção.</li>
+      <li data-k="6"><b>break;</b> — obrigatório no fim de cada <code class="i">case</code>: sai do switch.</li>
+      <li data-k="7"><b>default</b> — o “else”: roda se nenhum case combinou (usuário digitou 9, por exemplo).</li>
+      <li data-k="8"><b>OutputEncoding / InputEncoding</b> — configuram o terminal para <b>UTF-8</b>, para os acentos (ç, ã, é) aparecerem e serem lidos direito. Precisam do <code class="i">using System.Text;</code> do topo.</li>
+    </ol>
+  </figure>
+
+  <div class="box ok"><b class="t">Checkpoint final</b><p>Rode o programa, cadastre 2 clientes, liste, busque por CPF, delete um e <b>feche e abra o programa de novo</b>: os dados continuam lá. Isso é a persistência em JSON funcionando!</p></div>
+  <label class="chk"><input type="checkbox" data-step="7"> Concluí o Passo 7 — projeto pronto! 🎉</label>
+
+  <!-- PASSO EXTRA -->
+  <h3><span class="step-pill">EXTRA</span> E-mail de verdade (opcional)</h3>
+  <p>O <code class="i">ServicoEmail</code> que você criou no <b>Passo 4</b> já está pronto. Enquanto você não trocar os textos de exemplo, o envio dá erro na tela (esperado). Para enviar de verdade pelo Gmail, coloque o seu e-mail e a sua senha de app no código:</p>
+
+  <h4 style="margin:22px 0 4px">Como ativar o envio real</h4>
+  <table>
+    <tr><th style="width:60px">Passo</th><th>O que fazer</th></tr>
+    <tr><td>①</td><td>Crie uma <b>senha de app</b> na sua conta Google (precisa da verificação em duas etapas ativada): <code>myaccount.google.com/apppasswords</code></td></tr>
+    <tr><td>②</td><td>Abra o <code>ServicoEmail.cs</code> e troque <code>"SEU GMAIL"</code> pelo seu e-mail e <code>"SUA SENHA DE APP"</code> pela senha de app que o Google gerou.</td></tr>
+    <tr><td>③</td><td>Rode o programa, vá em <i>Listar</i> ➜ <i>Enviar Mensagem</i> e confira a caixa de entrada.</td></tr>
+  </table>
+  <div class="box tip"><b class="t">E se der erro?</b>
+    <p>O programa <b>não quebra</b>: mostra “✘ Erro ao enviar e-mail” com o motivo. Causas comuns: senha de app errada, verificação em duas etapas desligada ou sem internet.</p></div>
+</section>
+
+<!-- ======================= CAPÍTULO 5 ======================= -->
+<section class="cap" id="c8">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c6)">8</div><h2>Rodar, testar e experimentar</h2></div>
+  <p class="lead">Programar é testar. Use esta lista e depois os laboratórios.</p>
+
+  <table>
+    <tr><th style="width:42%">Teste</th><th>O que deve acontecer</th></tr>
+    <tr><td>Cadastrar “Ana” com CPF <code>123.456.789-01</code></td><td>[SUCESSO]</td></tr>
+    <tr><td>Cadastrar outra pessoa com o <b>mesmo</b> CPF</td><td>[ERRO] CPF já cadastrado</td></tr>
+    <tr><td>Cadastrar com CPF <code>abc</code> ou <code>123</code></td><td>[ERRO] CPF inválido</td></tr>
+    <tr><td>Listar</td><td>Tabela com CPF mascarado <code>123.456.789-**</code></td></tr>
+    <tr><td>Buscar pelo CPF com ou sem pontos</td><td>Acha nos dois casos</td></tr>
+    <tr><td>Fechar o programa e abrir de novo</td><td>Clientes continuam (JSON)</td></tr>
+    <tr><td>Listar ➜ opção 3 (Ver Histórico)</td><td>Linhas “data hora - Cadastrou…/Removeu…” (lidas do <code>historico.txt</code> em streaming)</td></tr>
+    <tr><td>Listar ➜ opção 2 (mensagem para todos)</td><td>Uma notificação por cliente (polimorfismo via interface). Sem trocar o e-mail e a senha no <code>ServicoEmail.cs</code>, aparece “✘ Erro ao enviar e-mail” para cada um.</td></tr>
+  </table>
+
+  <div class="box tip"><b class="t">Onde fica o usuarios.json?</b>
+    <p>Ao lado do programa compilado: <code class="i">bin/Debug/net10.0/arquivos/usuarios.json</code> (dentro da pasta do projeto). Abra no bloco de notas, apague o arquivo para “zerar” o sistema, ou estrague uma vírgula para ver o aviso de erro ao carregar.</p></div>
+
+  <h3>🧪 Laboratórios (rode em um projeto separado!)</h3>
+  <details class="lab" open>
+    <summary>Lab 1 — Provando a diferença entre normal e ref</summary>
+<pre class="term w">public static void DobrarNormal(int n)    { n = n * 2; }
+public static void DobrarComRef(ref int n) { n = n * 2; }
+
+int x = 5;
+DobrarNormal(x);
+Console.WriteLine(x);          // 5  (mexeu só na cópia)
+DobrarComRef(ref x);
+Console.WriteLine(x);          // 10 (mexeu no original)</pre>
+  </details>
+  <details class="lab" open>
+    <summary>Lab 2 — Mexer na coleção durante o foreach</summary>
+<pre class="term w">List&lt;string&gt; nomes = new List&lt;string&gt;();
+nomes.Add("Ana"); nomes.Add("Beto");
+
+foreach (string n in nomes)
+{
+    nomes.Remove(n);     // 💥 InvalidOperationException
+}</pre>
+    <p><b>Moral:</b> enquanto o <code class="i">foreach</code> percorre, a coleção não pode ter itens adicionados ou removidos. Se precisar remover, primeiro <b>ache</b> o que remover e remova <b>depois</b> do laço. O mesmo vale para <code class="i">Add</code> em um <code class="i">Dictionary</code> dentro de um foreach.</p>
+  </details>
+  <details class="lab" open>
+    <summary>Lab 3 — A armadilha do KeyNotFoundException</summary>
+<pre class="term w">Dictionary&lt;string, int&gt; d = new Dictionary&lt;string, int&gt;();
+d.Add("a", 1);
+
+int v = d["zzz"];                       // 💥 KeyNotFoundException
+
+if (d.TryGetValue("zzz", out int ok))   // ✅ seguro
+    Console.WriteLine(ok);
+else
+    Console.WriteLine("não achei");</pre>
+  </details>
+
+  <h3>🎯 Desafios (se sobrar tempo)</h3>
+  <table>
+    <tr><th style="width:80px">Nível</th><th>Desafio</th></tr>
+    <tr><td>⭐</td><td>Mostre o total de clientes no título do menu (use <code>TotalCadastrados</code>).</td></tr>
+    <tr><td>⭐⭐</td><td>Crie a opção <b>“Editar telefone”</b>. Dica: records são imutáveis — como criar um novo com o telefone trocado? Mistério que resolveremos na Etapa 9!</td></tr>
+    <tr><td>⭐⭐</td><td>Crie uma classe <b><code>Endereco</code></b> (Rua, Cidade) e dê um endereço ao <code>ClienteRecord</code> (<code>public Endereco Endereco { get; init; }</code>). Isso é <b>composição</b>: o cliente <b>tem um</b> endereço. Dica: se o <code>Endereco</code> tiver propriedades públicas e um construtor vazio, ele também é salvo no JSON.</td></tr>
+    <tr><td>⭐⭐⭐</td><td>Se o JSON estiver corrompido, o sistema começa vazio e o próximo cadastro <b>sobrescreve</b> o arquivo antigo. Como proteger isso?</td></tr>
+  </table>
+</section>
+
+<!-- ======================= CAPÍTULO 6 ======================= -->
+<section class="cap" id="c9">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c8)">9</div><h2>Deu erro? Glossário</h2></div>
+
+  <h3>Como ler uma mensagem de erro</h3>
+  <div class="errbox">Program.cs(35,13): error CS0103: O nome 'Nome' não existe no contexto atual</div>
+  <p><b>Program.cs</b> = o arquivo · <b>(35,13)</b> = linha 35, coluna 13 · <b>CS0103</b> = o código do erro (pesquise no Google!) · o resto é a explicação. <b>Comece sempre pelo primeiro erro da lista</b>: os outros costumam ser consequência dele.</p>
+
+  <table>
+    <tr><th style="width:18%">Código</th><th>O que significa</th><th>Causa comum</th></tr>
+    <tr><td><code>CS1002</code></td><td>; esperado</td><td>Esqueceu o ponto e vírgula</td></tr>
+    <tr><td><code>CS0103</code></td><td>O nome não existe</td><td>Erro de digitação ou maiúscula/minúscula (<code>Nome</code> ≠ <code>nome</code>)</td></tr>
+    <tr><td><code>CS0246</code></td><td>Tipo ou namespace não encontrado</td><td>Faltou o <code>using</code> no topo do arquivo, ou o <code>namespace</code> do arquivo é diferente do dos outros (o Visual Studio cria um com o nome da pasta)</td></tr>
+    <tr><td><code>CS0120</code></td><td>Precisa de uma referência de objeto</td><td>Método <b>static</b> chamando algo que <b>não é static</b></td></tr>
+    <tr><td><code>CS0165</code></td><td>Variável não atribuída</td><td>Usou uma variável sem dar valor antes (ex.: com <code>ref</code>)</td></tr>
+    <tr><td><code>CS0177</code></td><td>Parâmetro <code>out</code> não atribuído</td><td>Método com <code>out</code> saiu sem atribuir em todos os caminhos</td></tr>
+  </table>
+
+  <h3>Glossário rápido</h3>
+  <div class="two">
+    <div class="card o"><h4>public / private / protected</h4><p>Quem pode usar: <b>qualquer um</b> / <b>só a própria classe</b> / <b>a classe e seus filhos</b>.</p></div>
+    <div class="card t"><h4>static</h4><p>Pertence à <b>classe</b>, não a um objeto. Chamado pelo nome da classe, sem <code class="i">new</code>.</p></div>
+    <div class="card p"><h4>void</h4><p>Método que <b>não devolve nada</b>.</p></div>
+    <div class="card k"><h4>new</h4><p>Cria um objeto: chama o construtor.</p></div>
+    <div class="card o"><h4>abstract</h4><p>Molde incompleto: não pode ser criado com <code class="i">new</code>; serve para herdar.</p></div>
+    <div class="card t"><h4>record</h4><p>Tipo de dados imutável, igualdade por <b>valor</b>.</p></div>
+    <div class="card p"><h4>interface</h4><p>Contrato: lista o que a classe <b>precisa</b> ter. Nome começa com <b>I</b>.</p></div>
+    <div class="card k"><h4>readonly</h4><p>Trava a <b>etiqueta</b>: o campo não passa a apontar para outro objeto. O <b>conteúdo</b> pode mudar. Só recebe valor na declaração ou no construtor.</p></div>
+    <div class="card o"><h4>virtual / override</h4><p><b>virtual</b>: o pai permite trocar o método. <b>override</b>: o filho troca. Base do polimorfismo <b>dinâmico</b>.</p></div>
+    <div class="card t"><h4>sobrecarga (overload)</h4><p>Mesmo nome de método, parâmetros diferentes. O compilador escolhe: polimorfismo <b>estático</b>.</p></div>
+    <div class="card p"><h4>Serialize / Deserialize</h4><p>Objeto ➜ texto JSON / texto JSON ➜ objeto. <b>Não mexem em arquivo.</b></p></div>
+    <div class="card o"><h4>variável de ambiente</h4><p>Configuração guardada no <b>computador</b>, fora do código. É o jeito mais seguro de guardar senhas e não mandá-las para o GitHub. Vamos aprender no futuro.</p></div>
+    <div class="card k"><h4>File.* / Stream*</h4><p><b>File.*</b>: grava/lê tudo de uma vez. <b>StreamWriter/Reader</b>: linha por linha. Não conhecem JSON.</p></div>
+    <div class="card o"><h4>init</h4><p>Propriedade que só é escrita <b>na criação</b> do objeto.</p></div>
+    <div class="card t"><h4>out / ref</h4><p><b>out</b>: método obrigado a preencher · <b>ref</b>: método altera o original.</p></div>
+    <div class="card p"><h4>namespace / using</h4><p><b>namespace</b>: sobrenome do código · <b>using</b>: “vou usar o que mora ali”.</p></div>
+    <div class="card k"><h4>null</h4><p>“Nada”: variável que não aponta para objeto nenhum. O <code class="i">None</code> do Python.</p></div>
+    <div class="card o"><h4>=&gt;</h4><p>Atalho para métodos/propriedades de <b>uma linha</b> que retornam um valor.</p></div>
+    <div class="card t"><h4>$"..."</h4><p>Interpolação: <code class="i">{variavel}</code> vira o valor. O <code class="i">f"..."</code> do Python.</p></div>
+    <div class="card p"><h4>try / catch</h4><p>Tenta executar; se der erro, cai no catch em vez de derrubar o programa.</p></div>
+    <div class="card k"><h4>foreach</h4><p>Percorre cada item de uma coleção. <b>Não</b> modifique a coleção durante o laço.</p></div>
+  </div>
+
+  <div class="box tip"><b class="t">Semana que vem: Etapa 9</b>
+    <p>Vamos aprimorar este mesmo projeto: <code class="i">using</code> e <code class="i">IDisposable</code> para arquivos, o operador <code class="i">with</code> para “alterar” um record, e <code class="i">switch</code> mais elegante. O que você construiu aqui é a base de tudo.</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Manual da Revisão do Trimestre 1</b> · Desenvolvimento Back-End com C# · Projeto de Console.<br>
+    O código completo de todos os arquivos está nos Passos 0 a 7 deste manual.<br>
+    📦 Repositório: <a href="https://github.com/turms-infnet/csharp-livecode-tri1-revisao" target="_blank" rel="noopener">github.com/turms-infnet/csharp-livecode-tri1-revisao</a>
+  </div>
+</footer>
+
+<script>
+/* ===== realce de sintaxe simples (C#) ===== */
+const KW = new Set("public private protected static void class record abstract interface namespace using new return if else foreach for while switch case break default readonly init get set out ref bool int string char true false null this base try catch override virtual in is const var".split(" "));
+const TY = new Set("string int bool void char decimal double DateTime Dictionary List Console File Path JsonSerializer JsonSerializerOptions KeyValuePair IEnumerable Exception Encoding AppDomain INotificavel PessoaRecord ClienteRecord FornecedorRecord GerenciadorClientes CpfHelper Program StreamWriter StreamReader ServicoEmail MailMessage MailAddress SmtpClient NetworkCredential Environment".split(" "));
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function hl(s){
+  const re=/(\/\/.*)|(\$?@?"(?:[^"\\]|\\.)*")|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+  let out="",last=0,m;
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    if(m[1]) out+='<span class="t-cm">'+esc(m[1])+'</span>';
+    else if(m[2]) out+='<span class="t-st">'+esc(m[2])+'</span>';
+    else if(m[3]) out+='<span class="t-nu">'+m[3]+'</span>';
+    else{
+      const id=m[4]; let c="";
+      if(KW.has(id)) c="t-kw"; else if(TY.has(id)) c="t-ty"; else if(m[5]) c="t-fn";
+      out+= c ? '<span class="'+c+'">'+id+'</span>'+esc(m[5]||"") : esc(m[0]);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(s.slice(last));
+}
+/* o texto vem de <script type="text/x-code">: &lt; &gt; escritos à mão (XML) viram < > antes do realce */
+function build(src,raw){
+  const re=/«(\d+)\|([^»]*)»/g; let last=0,m,html="";
+  while((m=re.exec(src))){
+    html+=hl(src.slice(last,m.index));
+    const k=+m[1];
+    html+='<span class="mk c'+(((k-1)%8)+1)+'" data-k="'+k+'">'+hl(m[2])+'</span>';
+    last=re.lastIndex;
+  }
+  return html+hl(src.slice(last));
+}
+
+/* ===== monta cada figura de código anotado ===== */
+document.querySelectorAll("figure.anat").forEach(fig=>{
+  const sc=fig.querySelector('script[type="text/x-code"]');
+  const win=document.createElement("div"); win.className="codewin";
+  win.innerHTML='<div class="bar"><i></i><i></i><i></i> '+(sc.dataset.file||"")+'</div><pre class="code"></pre>';
+  const texto=sc.textContent.replace(/^\n/,"").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+  win.querySelector("pre").innerHTML=build(texto);
+  sc.replaceWith(win);
+  fig.querySelectorAll("ol.legend li").forEach(li=>{
+    const k=+li.dataset.k; li.classList.add("c"+(((k-1)%8)+1));
+    li.insertAdjacentHTML("afterbegin",'<span class="n">'+k+'</span>');
+  });
+  const set=(k,on)=>{
+    fig.querySelectorAll('.mk[data-k="'+k+'"]').forEach(e=>e.classList.toggle("on",on));
+    fig.querySelectorAll('ol.legend li[data-k="'+k+'"]').forEach(e=>e.classList.toggle("on",on));
+  };
+  fig.querySelectorAll(".mk,ol.legend li").forEach(el=>{
+    el.addEventListener("mouseenter",()=>set(el.dataset.k,true));
+    el.addEventListener("mouseleave",()=>set(el.dataset.k,false));
+  });
+});
+
+/* ===== quizzes ===== */
+document.querySelectorAll(".quiz").forEach(q=>{
+  const right=+q.dataset.a, bs=q.querySelectorAll("button");
+  bs.forEach((b,i)=>b.addEventListener("click",()=>{
+    if(q.classList.contains("done")) return;
+    b.classList.add(i===right?"ok":"no");
+    if(i!==right){ if(!b.textContent.startsWith("✗")) b.textContent="✗ "+b.textContent; return; }
+    b.textContent="✓ "+b.textContent;
+    q.classList.add("done");
+  }));
+});
+
+/* ===== checklist de progresso (salva no navegador) ===== */
+const chks=[...document.querySelectorAll(".chk input")];
+const KEY="manual-revisao-tri1-progresso";
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function refresh(){
+  const n=chks.filter(c=>c.checked).length, pct=Math.round(100*n/chks.length);
+  document.getElementById("prog").style.width=pct+"%";
+  document.getElementById("pct").textContent=pct+"% concluído";
+}
+chks.forEach(c=>{
+  c.checked=!!saved[c.dataset.step]; c.parentElement.classList.toggle("done",c.checked);
+  c.addEventListener("change",()=>{
+    c.parentElement.classList.toggle("done",c.checked);
+    saved[c.dataset.step]=c.checked; try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    refresh();
+  });
+});
+refresh();
+
+/* ===== antes de imprimir: abre todos os laboratórios ===== */
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+</script>
+</body>
+</html>

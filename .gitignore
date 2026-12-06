@@ -1,0 +1,14 @@
+﻿# Build do .NET
+bin/
+obj/
+
+# Dados gerados pelo programa ao testar
+usuarios.json
+historico.txt
+
+# IDEs
+.vs/
+.vscode/
+*.user
+
+dados_aleatorios.txt

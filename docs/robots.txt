@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turms-infnet.github.io/csharp-livecode-tri1-revisao/sitemap.xml

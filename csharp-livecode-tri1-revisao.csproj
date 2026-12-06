@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Aplicativo de console (roda no terminal) -->
+    <OutputType>Exe</OutputType>
+
+    <!-- Versão do .NET -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- Namespace usado em todos os arquivos .cs do projeto -->
+    <RootNamespace>CsharpLivecodeTri1Revisao</RootNamespace>
+
+    <!-- "disable" = SEM using escondidos: você enxerga de onde vem Console, File, DateTime... -->
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- "disable" = SEM o "?" em tipos (string?, Cliente?). Código igual ao visto em aula. -->
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+</Project>
